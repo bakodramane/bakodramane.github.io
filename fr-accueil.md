@@ -13,65 +13,37 @@ translation_fr: /fr/accueil/
   <div class="portfolio-hero__copy">
     <p class="eyebrow">Statisticien · Data scientist · Chercheur</p>
     <h1 id="home-title">Dramane Bako</h1>
-    <p class="portfolio-hero__lead">Faire progresser la statistique officielle grâce à des méthodes d'enquête rigoureuses, à la science des données et à une intelligence artificielle responsable.</p>
-    <p class="portfolio-hero__support">Mes travaux associent statistiques agricoles, systèmes statistiques nationaux et innovation technologique, afin de traduire les méthodes en outils utiles à la décision.</p>
+    <p class="portfolio-hero__lead">Je travaille sur la méthodologie des enquêtes, les statistiques agricoles et l’IA responsable pour les systèmes statistiques nationaux.</p>
+  </div>
+  {% include profile-photo.html %}
+  <div class="portfolio-hero__details">
+    <p class="portfolio-hero__support">Je développe des outils pour aider les équipes statistiques à collecter, analyser et utiliser les données.</p>
     <div class="portfolio-actions">
-      <a class="button button--primary" href="{{ '/about-fr/' | relative_url }}">Découvrir mon profil</a>
-      <a class="button" href="{{ '/publications-fr/' | relative_url }}">Travaux et publications</a>
-      <a class="button button--quiet" href="{{ '/contact-fr/' | relative_url }}">Me contacter <span aria-hidden="true">→</span></a>
+      <a class="button button--primary" href="{{ '/about-fr/' | relative_url }}">Mon profil</a>
+      <a class="text-action" href="{{ '/publications-fr/' | relative_url }}">Voir les publications <span aria-hidden="true">→</span></a>
     </div>
   </div>
-  <aside class="portfolio-hero__visual" aria-label="Domaines de spécialisation">
-    <div class="hero-card__header">
-      <div class="portfolio-monogram" aria-hidden="true">DB</div>
-      <div>
-        <p class="hero-card__label">Principes directeurs</p>
-        <p class="hero-card__motto">Données. Méthodes. Innovation.</p>
-      </div>
-    </div>
-    <ul class="hero-focus-list">
-      <li>
-        <strong>Statistique officielle</strong>
-        <span>Recensements agricoles, normes et systèmes nationaux</span>
-      </li>
-      <li>
-        <strong>Méthodes d'enquête</strong>
-        <span>Échantillonnage, estimation et qualité des données</span>
-      </li>
-      <li>
-        <strong>IA responsable</strong>
-        <span>Workflows transparents, vérifiables et outils ouverts</span>
-      </li>
-    </ul>
-  </aside>
 </section>
 
 <section class="portfolio-section" aria-labelledby="expertise-title">
   <div class="portfolio-section__head">
-    <div>
-      <p class="eyebrow">Domaines d'intervention</p>
-      <h2 id="expertise-title">Mes expertises</h2>
-    </div>
+    <h2 id="expertise-title">Mes expertises</h2>
     <a class="section-link" href="{{ '/expertise-fr/' | relative_url }}">Toutes mes compétences <span aria-hidden="true">→</span></a>
   </div>
-  <div class="portfolio-grid portfolio-grid--four">
+  <div class="portfolio-grid portfolio-grid--four home-expertise">
     <article class="portfolio-tile">
-      <span class="tile-number">01</span>
       <h3>Statistique officielle et agricole</h3>
       <p>Recensements agricoles, enquêtes intégrées, normes et production d'indicateurs.</p>
     </article>
     <article class="portfolio-tile">
-      <span class="tile-number">02</span>
       <h3>Échantillonnage et enquêtes</h3>
       <p>Plans complexes, pondération, estimation, qualité des données et estimation sur petits domaines.</p>
     </article>
     <article class="portfolio-tile">
-      <span class="tile-number">03</span>
       <h3>Science des données</h3>
       <p>Programmation statistique, analyses reproductibles, apprentissage automatique et aide à la décision.</p>
     </article>
     <article class="portfolio-tile">
-      <span class="tile-number">04</span>
       <h3>Intelligence artificielle responsable</h3>
       <p>Applications de l'IA à la collecte, au traitement, à la documentation et à la diffusion des statistiques.</p>
     </article>
@@ -104,10 +76,7 @@ translation_fr: /fr/accueil/
 
 <section class="portfolio-section" aria-labelledby="pub-title">
   <div class="portfolio-section__head">
-    <div>
-      <p class="eyebrow">Recherche</p>
-      <h2 id="pub-title">Publications sélectionnées</h2>
-    </div>
+    <h2 id="pub-title">Publications sélectionnées</h2>
     <a class="section-link" href="{{ '/publications-fr/' | relative_url }}">Toutes les publications <span aria-hidden="true">→</span></a>
   </div>
   {% include featured-publications.html lang="fr" %}
@@ -115,10 +84,7 @@ translation_fr: /fr/accueil/
 
 <section class="portfolio-section" aria-labelledby="tools-title">
   <div class="portfolio-section__head">
-    <div>
-      <p class="eyebrow">Méthodes et applications</p>
-      <h2 id="tools-title">Projets et outils</h2>
-    </div>
+    <h2 id="tools-title">Projets et outils</h2>
     <a class="section-link" href="{{ '/apps-fr/' | relative_url }}">Toutes les applications <span aria-hidden="true">→</span></a>
   </div>
   <div class="portfolio-grid portfolio-grid--three">

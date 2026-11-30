@@ -1,6 +1,4 @@
 en:
-  - label: Home
-    url: /
   - label: About
     url: /about/
   - label: Expertise
@@ -15,9 +13,9 @@ en:
   - label: AI Blog
     url: https://bakodramane.github.io/ai-official-statistics/
     external: true
+  - label: Contact
+    url: /contact/
 fr:
-  - label: Accueil
-    url: /fr/accueil/
   - label: Profil
     url: /about-fr/
   - label: Expertises
@@ -32,3 +30,5 @@ fr:
   - label: Blog IA
     url: https://bakodramane.github.io/ai-official-statistics/fr/accueil/
     external: true
+  - label: Contact
+    url: /contact-fr/

@@ -20,7 +20,6 @@ translation_fr: /about-fr/
     <p>Ce site personnel réunit des publications, des projets professionnels, des outils open source et des analyses indépendantes. Les opinions exprimées sont personnelles et ne représentent ni la FAO ni aucune autre institution.</p>
   </div>
   <aside class="profile-summary" aria-label="Profil en bref">
-    <div class="portfolio-monogram portfolio-monogram--small" aria-hidden="true">DB</div>
     <h3>En bref</h3>
     <dl><dt>Spécialisations</dt><dd>Statistique officielle · Enquêtes · Statistiques agricoles · Science des données</dd><dt>Activités professionnelles</dt><dd>Développement des systèmes statistiques, notamment dans le cadre de travaux avec la FAO</dd><dt>Langues</dt><dd>Français et anglais</dd></dl>
     <a class="button button--primary" href="{{ '/contact-fr/' | relative_url }}">Me contacter</a>
