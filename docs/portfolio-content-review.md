@@ -3,7 +3,7 @@
 The portfolio redesign deliberately avoids inventing professional photographs, job titles, dates, contact details, research identifiers or outcomes. Before merging, review:
 
 - **Professional biography:** verify all qualification wording and add any approved roles, dates, awards and additional qualifications.
-- **Profile portrait:** supply an appropriate photograph if desired; until then, a deliberately designed “DB” monogram is used.
+- **Profile photo:** review the conference photograph and its alternative text on the English and French homepages.
 - **Publications:** verify bibliographic records and URLs, distinguish author/co-author status from institutional guidelines, and add any missing DOIs.
 - **Projects:** check contributions, links and institutional attribution. Include quantifiable impact only when supported by evidence.
 - **Applications:** supply real screenshots or confirmed live demos when available; GitHub source links already appear.

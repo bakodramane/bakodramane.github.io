@@ -20,7 +20,6 @@ translation_fr: /about-fr/
     <p>This personal website brings together selected publications, professional projects, open-source tools and independent commentary. Views are personal and do not represent FAO or any other institution.</p>
   </div>
   <aside class="profile-summary" aria-label="Profile at a glance">
-    <div class="portfolio-monogram portfolio-monogram--small" aria-hidden="true">DB</div>
     <h3>At a glance</h3>
     <dl><dt>Core fields</dt><dd>Official statistics · Survey methodology · Agricultural statistics · Data science</dd><dt>Professional context</dt><dd>International statistical development, including work with FAO</dd><dt>Languages</dt><dd>English and French</dd></dl>
     <a class="button button--primary" href="{{ '/contact/' | relative_url }}">Connect</a>

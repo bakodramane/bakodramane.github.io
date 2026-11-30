@@ -12,65 +12,37 @@ translation_fr: /fr/accueil/
   <div class="portfolio-hero__copy">
     <p class="eyebrow">Statistician · Data scientist · Researcher</p>
     <h1 id="home-title">Dramane Bako</h1>
-    <p class="portfolio-hero__lead">Advancing official statistics through rigorous survey methodology, data science and responsible artificial intelligence.</p>
-    <p class="portfolio-hero__support">I work at the intersection of agricultural statistics, national statistical systems and practical technological innovation — connecting sound methods with tools that help people make better use of data.</p>
+    <p class="portfolio-hero__lead">I work on survey methodology, agricultural statistics and responsible AI for national statistical systems.</p>
+  </div>
+  {% include profile-photo.html %}
+  <div class="portfolio-hero__details">
+    <p class="portfolio-hero__support">I develop practical tools to help statistical teams collect, analyse and use data.</p>
     <div class="portfolio-actions">
-      <a class="button button--primary" href="{{ '/about/' | relative_url }}">Explore my profile</a>
-      <a class="button" href="{{ '/publications/' | relative_url }}">Research &amp; publications</a>
-      <a class="button button--quiet" href="{{ '/contact/' | relative_url }}">Connect with me <span aria-hidden="true">→</span></a>
+      <a class="button button--primary" href="{{ '/about/' | relative_url }}">About me</a>
+      <a class="text-action" href="{{ '/publications/' | relative_url }}">View publications <span aria-hidden="true">→</span></a>
     </div>
   </div>
-  <aside class="portfolio-hero__visual" aria-label="Professional focus areas">
-    <div class="hero-card__header">
-      <div class="portfolio-monogram" aria-hidden="true">DB</div>
-      <div>
-        <p class="hero-card__label">Guiding principles</p>
-        <p class="hero-card__motto">Evidence. Methods. Innovation.</p>
-      </div>
-    </div>
-    <ul class="hero-focus-list">
-      <li>
-        <strong>Official statistics</strong>
-        <span>Agricultural censuses, standards &amp; national systems</span>
-      </li>
-      <li>
-        <strong>Survey methodology</strong>
-        <span>Sampling design, estimation &amp; data quality</span>
-      </li>
-      <li>
-        <strong>Responsible AI</strong>
-        <span>Transparent, auditable workflows &amp; open tools</span>
-      </li>
-    </ul>
-  </aside>
 </section>
 
 <section class="portfolio-section" aria-labelledby="expertise-title">
   <div class="portfolio-section__head">
-    <div>
-      <p class="eyebrow">What I do</p>
-      <h2 id="expertise-title">Areas of expertise</h2>
-    </div>
-    <a class="section-link" href="{{ '/expertise/' | relative_url }}">All competencies <span aria-hidden="true">→</span></a>
+    <h2 id="expertise-title">Areas of expertise</h2>
+    <a class="section-link" href="{{ '/expertise/' | relative_url }}">Explore expertise <span aria-hidden="true">→</span></a>
   </div>
-  <div class="portfolio-grid portfolio-grid--four">
+  <div class="portfolio-grid portfolio-grid--four home-expertise">
     <article class="portfolio-tile">
-      <span class="tile-number">01</span>
       <h3>Official &amp; agricultural statistics</h3>
       <p>Agricultural censuses, integrated agricultural surveys, statistical standards and indicator production.</p>
     </article>
     <article class="portfolio-tile">
-      <span class="tile-number">02</span>
       <h3>Sampling &amp; survey methods</h3>
       <p>Complex sample design, weighting, estimation, field operations, data quality and small area estimation.</p>
     </article>
     <article class="portfolio-tile">
-      <span class="tile-number">03</span>
       <h3>Data science &amp; analytics</h3>
       <p>Statistical programming, reproducible analysis, machine learning and evidence-driven decision support.</p>
     </article>
     <article class="portfolio-tile">
-      <span class="tile-number">04</span>
       <h3>Responsible AI</h3>
       <p>Practical AI for data collection, editing, documentation, dissemination, and methodological governance.</p>
     </article>
@@ -103,10 +75,7 @@ translation_fr: /fr/accueil/
 
 <section class="portfolio-section" aria-labelledby="publications-title">
   <div class="portfolio-section__head">
-    <div>
-      <p class="eyebrow">Research &amp; scholarship</p>
-      <h2 id="publications-title">Selected publications</h2>
-    </div>
+    <h2 id="publications-title">Selected publications</h2>
     <a class="section-link" href="{{ '/publications/' | relative_url }}">Full bibliography <span aria-hidden="true">→</span></a>
   </div>
   {% include featured-publications.html lang="en" link_label="View publication" %}
@@ -114,10 +83,7 @@ translation_fr: /fr/accueil/
 
 <section class="portfolio-section" aria-labelledby="tools-title">
   <div class="portfolio-section__head">
-    <div>
-      <p class="eyebrow">Methods into practice</p>
-      <h2 id="tools-title">Projects &amp; tools</h2>
-    </div>
+    <h2 id="tools-title">Projects &amp; tools</h2>
     <a class="section-link" href="{{ '/apps/' | relative_url }}">Explore all tools <span aria-hidden="true">→</span></a>
   </div>
   <div class="portfolio-grid portfolio-grid--three">

@@ -5,16 +5,13 @@
     {% else %}
       {% assign home_url = "/" %}
     {% endif %}
-    <a class="site-title" rel="author" href="{{ home_url | relative_url }}" aria-label="{% if page.lang == 'fr' %}Dramane Bako — accueil{% else %}Dramane Bako — home{% endif %}">
-      <span class="site-title__main">Dramane Bako</span>
-      <span class="site-title__byline">{% if page.lang == "fr" %}Statistique · Science des données · Recherche{% else %}Statistics · Data science · Research{% endif %}</span>
-    </a>
+    <a class="site-title" rel="author" href="{{ home_url | relative_url }}"{% if page.url == home_url %} aria-current="page"{% endif %}>Dramane Bako</a>
     {% assign nav_items = site.data.navigation.en %}
     {% if page.lang == "fr" %}{% assign nav_items = site.data.navigation.fr %}{% endif %}
     {% assign english_url = page.translation_en | default: "/" %}
     {% assign french_url = page.translation_fr | default: "/fr/accueil/" %}
     <nav class="site-nav" aria-label="{% if page.lang == 'fr' %}Navigation principale{% else %}Primary navigation{% endif %}">
-      <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-expanded="false" aria-controls="primary-nav-menu" aria-label="{% if page.lang == 'fr' %}Ouvrir le menu de navigation{% else %}Toggle navigation menu{% endif %}">
+      <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-expanded="false" aria-controls="primary-nav-menu" hidden>
         <span class="menu-icon" aria-hidden="true">
           <svg class="menu-icon__open" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>
           <svg class="menu-icon__close" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="5" x2="15" y2="15"/><line x1="15" y1="5" x2="5" y2="15"/></svg>
@@ -30,11 +27,11 @@
           {% for prefix in item.match %}{% if page.url contains prefix %}{% assign is_section = true %}{% endif %}{% endfor %}
           <a class="page-link{% if is_current or is_section %} is-active{% endif %}"{% if is_current %} aria-current="page"{% endif %} href="{% if item.external %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}">{{ item.label }}{% if item.external %} <span class="ext-arrow" aria-hidden="true">↗</span>{% endif %}</a>
         {% endfor %}
-        <span class="language-switch" role="group" aria-label="{% if page.lang == 'fr' %}Langue{% else %}Language{% endif %}">
-          <a class="language-switch__link{% if page.lang != 'fr' %} is-active{% endif %}" href="{{ english_url | relative_url }}" lang="en" hreflang="en" aria-label="English"{% if page.lang != 'fr' %} aria-current="true"{% endif %}>EN</a>
-          <a class="language-switch__link{% if page.lang == 'fr' %} is-active{% endif %}" href="{{ french_url | relative_url }}" lang="fr" hreflang="fr" aria-label="Français"{% if page.lang == 'fr' %} aria-current="true"{% endif %}>FR</a>
-        </span>
       </div>
+    </nav>
+    <nav class="language-switch" aria-label="{% if page.lang == 'fr' %}Langue{% else %}Language{% endif %}">
+      <a class="language-switch__link" href="{{ english_url | relative_url }}" lang="en" hreflang="en" aria-label="EN English"{% if page.lang != 'fr' %} aria-current="true"{% endif %}>EN</a>
+      <a class="language-switch__link" href="{{ french_url | relative_url }}" lang="fr" hreflang="fr" aria-label="FR Français"{% if page.lang == 'fr' %} aria-current="true"{% endif %}>FR</a>
     </nav>
   </div>
 </header>
@@ -43,19 +40,22 @@
   var btn = document.getElementById('nav-toggle-btn');
   var menu = document.getElementById('primary-nav-menu');
   if (!btn || !menu) return;
+  var nav = btn.parentElement;
   function closeMenu() {
     btn.setAttribute('aria-expanded', 'false');
     menu.classList.remove('is-open');
   }
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation();
+  btn.addEventListener('click', function () {
     var open = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', String(!open));
     menu.classList.toggle('is-open', !open);
   });
   document.addEventListener('click', function (e) {
     if (!menu.classList.contains('is-open')) return;
-    if (!menu.contains(e.target) && e.target !== btn) closeMenu();
+    if (!nav.contains(e.target)) closeMenu();
+  });
+  nav.addEventListener('focusout', function (e) {
+    if (!nav.contains(e.relatedTarget)) closeMenu();
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menu.classList.contains('is-open')) {
@@ -63,5 +63,7 @@
       btn.focus();
     }
   });
+  btn.hidden = false;
+  nav.classList.add('site-nav--enhanced');
 }());
 </script>
