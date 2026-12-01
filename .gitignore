@@ -4,3 +4,8 @@ _site/
 .jekyll-metadata
 vendor/
 /index.html
+
+# Local R session files
+.Rhistory
+.RData
+.Ruserdata
