@@ -3,8 +3,13 @@ tagline: "Official statistics, survey methodology, agricultural statistics and r
 description: "Professional and academic portfolio of Dramane Bako, statistician and data scientist. Research, agricultural surveys, statistical methodology and open-source work."
 url: "https://bakodramane.github.io"
 baseurl: ""
-blog_url: "https://bakodramane.github.io/ai-official-statistics/"
-blog_base: "https://bakodramane.github.io/ai-official-statistics"
+# The independent blog moved from bakodramane.github.io/ai-official-statistics/
+# to its own domain. Legacy stubs in _legacy/ forward to the same path there.
+blog_url: "https://aiforstats.org/"
+blog_base: "https://aiforstats.org"
+# Time the blog started serving from aiforstats.org (UTC). Set it to the actual
+# cutover time before merging; it dates the notice entry in feed.xml.
+blog_domain_moved_at: "2026-12-07T09:00:00Z"
 theme: minima
 author:
   name: "Dramane Bako"

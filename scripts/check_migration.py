@@ -9,13 +9,13 @@ from pathlib import Path
 import re
 import sys
 
-BLOG_BASE = "https://bakodramane.github.io/ai-official-statistics"
+BLOG_BASE = "https://aiforstats.org"
 
 site = Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 failures: list[str] = []
 
 feed = (site / "feed.xml").read_text(encoding="utf-8")
-if "feed moved" not in feed or f"{BLOG_BASE}/feed.xml" not in feed:
+if "feed moved" not in feed or f"{BLOG_BASE}/feed.xml" not in feed or "/ai-official-statistics/" in feed.split("<entry>")[1]:
     failures.append("feed.xml must be a move notice that names the new feed URL.")
 
 home = (site / "index.html").read_text(encoding="utf-8")
@@ -44,9 +44,16 @@ for stub in stubs:
         failures.append(f"{route}: forwarding page should be noindex")
 
 sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
-leaked = [s for s in re.findall(r"<loc>([^<]+)</loc>", sitemap) if "/ai-official-statistics/" in s]
+leaked = [s for s in re.findall(r"<loc>([^<]+)</loc>", sitemap) if "/ai-official-statistics/" in s or "aiforstats.org" in s]
 if leaked:
     failures.append(f"sitemap.xml lists {len(leaked)} blog URLs")
+
+# After the move, nothing built here may still point readers at the old blog path,
+# except the original 2026-11-17 entry of the feed notice (its <id> is permanent).
+for page in site.rglob("*.html"):
+    text = page.read_text(encoding="utf-8")
+    if "bakodramane.github.io/ai-official-statistics" in text:
+        failures.append(f"{page.relative_to(site)} still links to the old blog origin")
 
 for public in ("README.md", "docs", "scripts"):
     if (site / public).exists():

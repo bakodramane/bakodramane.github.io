@@ -52,6 +52,6 @@ All views expressed are personal and do not represent FAO or another organisatio
 
 ## AI blog
 
-The AI for Official Statistics blog is a separate site: [bakodramane/ai-official-statistics](https://github.com/bakodramane/ai-official-statistics), published at https://bakodramane.github.io/ai-official-statistics/. Its posts, weekly automation and post guidelines live there.
+The AI for Official Statistics blog is a separate site: [bakodramane/ai-official-statistics](https://github.com/bakodramane/ai-official-statistics), published at https://aiforstats.org/ (formerly https://bakodramane.github.io/ai-official-statistics/, which GitHub Pages now redirects with HTTP 301). Its posts, weekly automation and post guidelines live there.
 
-This repository keeps only small forwarding stubs for the former blog URLs, in `_legacy/`. GitHub Pages cannot send server-side 301 redirects, so each stub is an HTML page with a meta refresh, a script redirect that keeps any `#anchor`, and a canonical link to the new address. `/feed.xml` is a one-entry notice pointing subscribers to the new feed, `robots.txt` lists the blog sitemap, and `404.html` offers the same path on the blog.
+This repository keeps only small forwarding stubs for the former blog URLs, in `_legacy/`. GitHub Pages cannot send server-side 301 redirects, so each stub is an HTML page with a meta refresh, a script redirect that keeps any query string and `#anchor`, and a canonical link to the new address on aiforstats.org (`site.blog_base`). `/feed.xml` is a notice pointing subscribers to the new feed (its original entry keeps its permanent ID), and `404.html` offers the same path on the blog. Keep the stubs for at least 12 months after the domain move, preferably indefinitely.

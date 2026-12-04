@@ -6,4 +6,3 @@ User-agent: *
 Allow: /
 
 Sitemap: {{ "/sitemap.xml" | absolute_url }}
-Sitemap: {{ site.blog_base }}/sitemap.xml

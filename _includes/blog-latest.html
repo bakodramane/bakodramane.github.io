@@ -1,7 +1,8 @@
 {%- comment -%}
-  Latest articles from the independent blog. The blog is served from the same
-  origin, so its Atom feed is read in the browser; the static panel stays as the
-  fallback when scripts are off or the feed is unavailable.
+  Latest articles from the independent blog at aiforstats.org. Its Atom feed is
+  read in the browser (GitHub Pages serves it with Access-Control-Allow-Origin: *);
+  the static panel stays as the fallback when scripts are off or the feed is
+  unavailable.
   Params: lang ("en" | "fr").
 {%- endcomment -%}
 {%- assign is_fr = false -%}{%- if include.lang == "fr" -%}{%- assign is_fr = true -%}{%- endif -%}
@@ -36,7 +37,7 @@
         var text = function (tag) { var node = entry.getElementsByTagName(tag)[0]; return node ? node.textContent : ''; };
         var link = entry.getElementsByTagName('link')[0];
         var href = link ? link.getAttribute('href') : '';
-        if (!/^https:\/\/bakodramane\.github\.io\//.test(href)) return;
+        if (!/^https:\/\/(aiforstats\.org|bakodramane\.github\.io)\//.test(href)) return;
         var summary = new DOMParser().parseFromString(text('summary'), 'text/html').body.textContent.trim();
         if (summary.length > 180) summary = summary.slice(0, 177).replace(/\s+\S*$/, '') + '…';
         var article = document.createElement('article'); article.className = 'portfolio-tile';

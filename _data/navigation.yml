@@ -11,7 +11,7 @@ en:
     url: /projects/
     match: [/projects/, /apps/]
   - label: AI Blog
-    url: https://bakodramane.github.io/ai-official-statistics/
+    url: https://aiforstats.org/
     external: true
   - label: Contact
     url: /contact/
@@ -28,7 +28,7 @@ fr:
     url: /projects-fr/
     match: [/projects-fr/, /apps-fr/]
   - label: Blog IA
-    url: https://bakodramane.github.io/ai-official-statistics/fr/accueil/
+    url: https://aiforstats.org/fr/accueil/
     external: true
   - label: Contact
     url: /contact-fr/
