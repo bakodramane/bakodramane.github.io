@@ -9,7 +9,7 @@ blog_url: "https://aiforstats.org/"
 blog_base: "https://aiforstats.org"
 # Time the blog started serving from aiforstats.org (UTC). Set it to the actual
 # cutover time before merging; it dates the notice entry in feed.xml.
-blog_domain_moved_at: "2026-12-07T09:00:00Z"
+blog_domain_moved_at: "2026-12-04T14:23:38Z"
 theme: minima
 author:
   name: "Dramane Bako"
