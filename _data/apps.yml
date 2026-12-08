@@ -1,3 +1,67 @@
+- id: agriworld
+  name: "AgriWorld"
+  collection: agriculture-maps
+  category_en: "Global agricultural statistics"
+  category_fr: "Statistiques agricoles mondiales"
+  challenge_en: "Agricultural statistics can be difficult to discover and compare across countries and time."
+  challenge_fr: "Les statistiques agricoles sont parfois difficiles à trouver et à comparer entre pays et périodes."
+  solution_en: "An interactive FAOSTAT atlas with thematic maps, country profiles, time series, rankings and comparisons."
+  solution_fr: "Un atlas interactif de FAOSTAT avec cartes thématiques, profils de pays, séries chronologiques, classements et comparaisons."
+  value_en: "Explore food and agriculture with source citations, reference periods and data-quality flags."
+  value_fr: "Explorer l’alimentation et l’agriculture avec les sources, périodes de référence et indicateurs de qualité."
+  summary_en: "Explore global agricultural statistics with maps, profiles and comparisons."
+  summary_fr: "Explorer les statistiques agricoles mondiales par cartes, profils et comparaisons."
+  technologies: ["React","TypeScript","Python","FAOSTAT"]
+  repository: "https://github.com/bakodramane/AgriWorld"
+  live_url: "https://bakodramane.github.io/AgriWorld/"
+- id: zero-hunger-explorer
+  name: "Zero Hunger Explorer"
+  collection: agriculture-maps
+  category_en: "Food security and nutrition"
+  category_fr: "Sécurité alimentaire et nutrition"
+  challenge_en: "Hunger, food insecurity, diet affordability and malnutrition require distinct measures and careful interpretation."
+  challenge_fr: "La faim, l’insécurité alimentaire, l’accessibilité économique d’une alimentation saine et la malnutrition nécessitent des mesures distinctes et une interprétation rigoureuse."
+  solution_en: "A map-first SDG 2 atlas drawing on FAOSTAT and joint child malnutrition estimates, with country profiles and comparative views."
+  solution_fr: "Un atlas cartographique de l’ODD 2 fondé sur FAOSTAT et les estimations conjointes de la malnutrition infantile, avec profils de pays et comparaisons."
+  value_en: "Supports exploration and communication of official indicators; not an operational famine early-warning system."
+  value_fr: "Facilite l’exploration et la communication des indicateurs officiels ; ne constitue pas un système opérationnel d’alerte précoce à la famine."
+  summary_en: "Explore hunger, food insecurity, diet affordability and child nutrition."
+  summary_fr: "Explorer la faim, l’insécurité alimentaire, l’accessibilité économique d’une alimentation saine et la nutrition infantile."
+  technologies: ["React","TypeScript","Python","MapLibre GL JS"]
+  repository: "https://github.com/bakodramane/Zero-Hunger-Explorer"
+  live_url: "https://bakodramane.github.io/Zero-Hunger-Explorer/"
+- id: food-trade-navigator
+  name: "Food Trade Navigator"
+  collection: agriculture-maps
+  category_en: "Agricultural trade"
+  category_fr: "Commerce agricole"
+  challenge_en: "Bilateral agricultural trade data can be complex to interpret across commodities, partners and years."
+  challenge_fr: "Les données bilatérales du commerce agricole peuvent être difficiles à interpréter selon les produits, partenaires et années."
+  solution_en: "An interactive FAOSTAT trade explorer for bilateral flows, national totals, supplier concentration, historical change and provenance exports."
+  solution_fr: "Un explorateur interactif du commerce FAOSTAT : flux bilatéraux, totaux nationaux, concentration des fournisseurs, évolutions historiques et export des métadonnées."
+  value_en: "Supports descriptive trade analysis and transparent reuse; illustrative scenarios are not forecasts."
+  value_fr: "Facilite l’analyse descriptive et la réutilisation transparente ; les scénarios illustratifs ne sont pas des prévisions."
+  summary_en: "Explore agricultural trade flows, supplier concentration and historical trends."
+  summary_fr: "Explorer les flux commerciaux agricoles, la concentration des fournisseurs et les tendances historiques."
+  technologies: ["TypeScript","Python","FAOSTAT","Streamlit"]
+  repository: "https://github.com/bakodramane/Food-Trade-Navigator"
+  live_url: "https://bakodramane.github.io/Food-Trade-Navigator/"
+- id: agriclimate-explorer
+  name: "AgriClimate Explorer"
+  collection: agriculture-maps
+  category_en: "Agriculture, climate and resources"
+  category_fr: "Agriculture, climat et ressources"
+  challenge_en: "Agricultural and environmental indicators require careful comparison of units, periods and definitions."
+  challenge_fr: "La comparaison des indicateurs agricoles et environnementaux exige de tenir compte des unités, périodes et définitions."
+  solution_en: "A map-first atlas of crop production, land use, temperature change, water and emissions, with comparative views and documented experimental modules."
+  solution_fr: "Un atlas cartographique de la production végétale, de l’utilisation des terres, des variations de température, de l’eau et des émissions, avec vues comparatives et modules expérimentaux documentés."
+  value_en: "Supports descriptive analysis of agriculture and the environment; associations do not demonstrate causality."
+  value_fr: "Facilite l’analyse descriptive de l’agriculture et de l’environnement ; les associations ne démontrent pas de causalité."
+  summary_en: "Compare agriculture, land, water, climate and emissions indicators."
+  summary_fr: "Comparer les indicateurs agricoles, fonciers, hydriques, climatiques et d’émissions."
+  technologies: ["React","TypeScript","Python","FAOSTAT"]
+  repository: "https://github.com/bakodramane/AgriClimate-Explorer"
+  live_url: "https://bakodramane.github.io/AgriClimate-Explorer/"
 - id: wca-2030-explorer
   name: "WCA 2030 Explorer"
   category_en: "Agricultural census methodology"

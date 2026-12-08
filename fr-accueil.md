@@ -82,6 +82,8 @@ translation_fr: /fr/accueil/
   {% include featured-publications.html lang="fr" %}
 </section>
 
+{% include agriculture-maps.html lang="fr" %}
+
 <section class="portfolio-section" aria-labelledby="tools-title">
   <div class="portfolio-section__head">
     <h2 id="tools-title">Projets et outils</h2>
