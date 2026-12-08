@@ -1,0 +1,23 @@
+{% assign map_apps = site.data.apps | where: "collection", "agriculture-maps" %}
+{% assign maps_fr = false %}{% if include.lang == "fr" %}{% assign maps_fr = true %}{% endif %}
+<section class="portfolio-section" id="agriculture-maps" aria-labelledby="maps-title">
+  <div class="portfolio-section__head">
+    <div>
+      <p class="eyebrow">{% if maps_fr %}Diffusion des statistiques{% else %}Statistical dissemination{% endif %}</p>
+      <h2 id="maps-title">{% if maps_fr %}Atlas interactifs de l’agriculture et de l’alimentation{% else %}Interactive agriculture and food atlases{% endif %}</h2>
+      <p>{% if maps_fr %}Quatre applications open source pour explorer les données officielles, comparer les territoires et rendre les statistiques accessibles. Ces projets personnels ne sont ni des produits officiels ni approuvés par la FAO.{% else %}Four open-source applications for exploring official data, comparing countries and making statistics more accessible. These independent projects are not official FAO products and have no institutional endorsement.{% endif %}</p>
+    </div>
+    <a class="section-link" href="{% if maps_fr %}{{ '/apps-fr/#agriworld' | relative_url }}{% else %}{{ '/apps/#agriworld' | relative_url }}{% endif %}">{% if maps_fr %}Toutes les applications{% else %}Explore applications{% endif %} →</a>
+  </div>
+  <div class="portfolio-grid portfolio-grid--four">
+    {% for app in map_apps %}
+    <article class="portfolio-tile">
+      <span class="tile-kicker">{% if maps_fr %}{{ app.category_fr }}{% else %}{{ app.category_en }}{% endif %}</span>
+      <h3>{{ app.name }}</h3>
+      <p>{% if maps_fr %}{{ app.summary_fr }}{% else %}{{ app.summary_en }}{% endif %}</p>
+      <a class="text-action" href="{{ app.live_url }}" target="_blank" rel="noopener noreferrer">{% if maps_fr %}Ouvrir l’atlas{% else %}Launch application{% endif %} ↗</a>
+      <p><a href="{{ app.repository }}" target="_blank" rel="noopener noreferrer">{% if maps_fr %}Code source{% else %}Source code{% endif %} ↗</a></p>
+    </article>
+    {% endfor %}
+  </div>
+</section>

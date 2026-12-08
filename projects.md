@@ -48,4 +48,6 @@ translation_fr: /projects-fr/
   <p>Beyond large statistical programmes, I develop tools that put statistical methods into practice. Each application has a public code repository and a description of the problem it addresses.</p>
   <div class="portfolio-grid portfolio-grid--three"><article class="portfolio-tile"><h3>Survey data quality</h3><p>Reproducible cleaning, validation and imputation scripts.</p><a class="text-action" href="{{ '/apps/#data-cleaning' | relative_url }}">View app →</a></article><article class="portfolio-tile"><h3>Small area estimation</h3><p>Statistical scripting tools for applied domain estimation.</p><a class="text-action" href="{{ '/apps/#sae' | relative_url }}">View app →</a></article><article class="portfolio-tile"><h3>Statistical knowledge access</h3><p>Offline exploration of agricultural census guidelines.</p><a class="text-action" href="{{ '/apps/#wca-2030-explorer' | relative_url }}">View app →</a></article></div>
 </section>
+{% include agriculture-maps.html lang="en" %}
+
 <p class="profile-note">The descriptions reflect selected areas of contribution, not performance claims. Public FAO and 50x2030 programme materials remain the authoritative sources for institutional outputs.</p>

@@ -11,9 +11,25 @@ import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import re
 import sys
 
 SITE_HOSTS = {"bakodramane.github.io"}
+# Path prefixes on SITE_HOSTS served by other repositories' GitHub Pages
+# deployments (project sites), so they are absent from this build.
+INDEPENDENT_PREFIXES = {"/ai-official-statistics/"}
+APPS_DATA = Path(__file__).resolve().parent.parent / "_data" / "apps.yml"
+
+
+def independent_prefixes() -> set[str]:
+    """Add the project-site paths of applications listed in _data/apps.yml."""
+    prefixes = set(INDEPENDENT_PREFIXES)
+    if APPS_DATA.exists():
+        for url in re.findall(r"^\s*live_url:\s*[\"']?([^\"'\s]+)", APPS_DATA.read_text(encoding="utf-8"), re.M):
+            parts = urlsplit(url)
+            if parts.netloc in SITE_HOSTS and parts.path.strip("/"):
+                prefixes.add("/" + parts.path.strip("/").split("/")[0] + "/")
+    return prefixes
 
 class LinkParser(HTMLParser):
     def __init__(self):
@@ -46,6 +62,7 @@ def main() -> int:
         page.feed(file.read_text(encoding="utf-8"))
         pages[file] = page
 
+    external_prefixes = independent_prefixes()
     failures: list[str] = []
     checked = 0
     for file, page in pages.items():
@@ -53,8 +70,11 @@ def main() -> int:
             parts = urlsplit(href.strip())
             if parts.scheme and parts.scheme not in ("http", "https"):
                 continue
-            if parts.netloc and (parts.netloc not in SITE_HOSTS or parts.path.startswith("/ai-official-statistics/")):
-                # Independent blog on the same host; not part of this build.
+            if parts.netloc and (
+                parts.netloc not in SITE_HOSTS
+                or any((parts.path.rstrip("/") + "/").startswith(p) for p in external_prefixes)
+            ):
+                # External host, or an independent project site on the same host.
                 continue
             if parts.scheme and not parts.netloc:
                 continue

@@ -25,7 +25,10 @@
         <h2>{{ app.name }}</h2>
         <div class="app-case__tech">{% for tech in app.technologies %}<span>{{ tech }}</span>{% endfor %}</div>
       </div>
-      <a class="button" href="{{ app.repository }}" rel="noopener noreferrer" target="_blank">{% if is_fr %}Code sur GitHub{% else %}View on GitHub{% endif %} <span aria-hidden="true">↗</span></a>
+      <div>
+        {% if app.live_url %}<a class="button button--primary" href="{{ app.live_url }}" rel="noopener noreferrer" target="_blank">{% if is_fr %}Ouvrir l’application{% else %}Launch application{% endif %} <span aria-hidden="true">↗</span></a>{% endif %}
+        <a class="button" href="{{ app.repository }}" rel="noopener noreferrer" target="_blank">{% if is_fr %}Code sur GitHub{% else %}View on GitHub{% endif %} <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="app-case__content{% if app.screenshot %} app-case__content--with-media{% endif %}">
       <div class="app-case__details">
