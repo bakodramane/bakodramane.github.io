@@ -33,6 +33,7 @@
       <li><a href="{{ about | relative_url }}">{% if is_fr %}Mon profil{% else %}About me{% endif %}</a></li>
       <li><a href="{{ research | relative_url }}">Publications</a></li>
       <li><a href="{{ contact | relative_url }}">Contact</a></li>
+      <li>{% include cv-download.html %}</li>
     </ul>
   </div>
   {% include profile-photo.html %}
