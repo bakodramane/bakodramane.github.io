@@ -1,52 +1,52 @@
 - id: survey-design
   en:
     title: Survey design and estimation
-    summary: Design samples, weight responses and assess the precision of survey estimates.
+    summary: Design probability samples from area and list frames, develop weights and assess precision through small-area estimation and randomised survey experiments.
     example: When few farms are sampled in a district, small area estimation can combine direct survey estimates with related information to produce a local estimate. The model assumptions and uncertainty still need checking.
     url: /publications/#survey-methodology
     link: Read the survey methods research
   fr:
     title: Plans de sondage et estimation
-    summary: Concevoir des échantillons, pondérer les réponses et évaluer la précision des estimations.
+    summary: Concevoir des sondages probabilistes à partir de bases aréolaires ou de listes, calculer les pondérations et évaluer la précision par l’estimation sur petits domaines et des expériences randomisées.
     example: Quand peu d’exploitations sont enquêtées dans un district, l’estimation sur petits domaines peut combiner les estimations directes de l’enquête avec des informations auxiliaires pour produire une estimation locale. Il faut encore vérifier les hypothèses du modèle et l’incertitude.
     url: /publications-fr/#survey-methodology
     link: Consulter les travaux sur les méthodes d’enquête
 - id: agricultural-statistics
   en:
     title: Agricultural and official statistics
-    summary: Develop methods for agricultural censuses, integrated surveys and indicators.
+    summary: Develop WCA 2030 census guidance and support country implementation of integrated 50x2030 surveys and SDG 2 indicators.
     example: Census guidance gives teams common definitions for agricultural holdings and a basis for designing questionnaires and tabulation plans.
     url: /projects/#wca-2030
     link: See the agricultural census programme
   fr:
     title: Statistique agricole et officielle
-    summary: Élaborer des méthodes pour les recensements agricoles, les enquêtes intégrées et les indicateurs.
+    summary: Élaborer les directives de recensement WCA 2030 et appuyer la mise en œuvre nationale des enquêtes intégrées 50x2030 et des indicateurs de l’ODD 2.
     example: Les directives de recensement donnent aux équipes des définitions communes des exploitations agricoles et des repères pour concevoir les questionnaires et les plans de tabulation.
     url: /projects-fr/#wca-2030-fr
     link: Voir le programme de recensement agricole
 - id: reproducible-software
   en:
     title: Reproducible software and visualisation
-    summary: Make statistical workflows easier to inspect, rerun and share.
+    summary: Build R and Stata syntax generators, offline-first web apps and interactive atlases with traceable data sources.
     example: AgriWorld uses React and TypeScript for exploration and Python for data preparation. Its maps and comparisons show provenance and reference periods so readers can check whether values are comparable.
     url: /work/agriworld/
     link: Read the AgriWorld case study
   fr:
     title: Logiciels reproductibles et visualisation
-    summary: Faciliter la vérification, la reproduction et le partage des processus statistiques.
+    summary: Développer des générateurs de scripts R et Stata, des applications utilisables hors connexion et des atlas interactifs aux sources traçables.
     example: AgriWorld utilise React et TypeScript pour l’exploration et Python pour préparer les données. Ses cartes et ses comparaisons indiquent les sources et les périodes de référence pour aider à vérifier la comparabilité des valeurs.
     url: /fr/realisations/agriworld/
     link: Lire l’étude de cas AgriWorld
 - id: responsible-ai
   en:
     title: Responsible AI and evaluation
-    summary: Assess where AI can support statistical work and where human validation is essential.
+    summary: Evaluate source-grounded retrieval with benchmarks, confidence thresholds and human review before using AI in statistical workflows.
     example: WCA 2030 Explorer evaluates retrieval from a source document. It shows a cited passage or declines to answer when it cannot find a reliable match. My coursework and writing explore broader uses and their limitations.
     url: /work/wca-2030-explorer/
     link: Read the WCA 2030 Explorer case study
   fr:
     title: IA responsable et évaluation
-    summary: Évaluer où l’IA peut appuyer le travail statistique et où la validation humaine est indispensable.
+    summary: Évaluer la recherche documentaire avec des jeux de référence, des seuils de confiance et une validation humaine avant d’intégrer l’IA aux processus statistiques.
     example: WCA 2030 Explorer évalue la recherche de passages dans un document de référence. L’outil affiche un extrait cité ou s’abstient de répondre s’il ne trouve pas de correspondance fiable. Mes formations et mes articles abordent d’autres usages et leurs limites.
     url: /fr/realisations/wca-2030-explorer/
     link: Lire l’étude de cas WCA 2030 Explorer

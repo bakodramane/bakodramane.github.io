@@ -35,6 +35,12 @@
     walkthrough: "Choisir l’indicateur de production de céréales, ajouter la France et l’Allemagne dans la vue comparative et sélectionner 2024. Examiner les valeurs affichées et exporter la comparaison si nécessaire."
     expected: "Deux observations portant sur le même indicateur, dans la même unité et pour la même année de référence, accompagnées de leur source et des informations sur leur qualité."
     check: "Vérifier que les deux valeurs portent sur 2024 et utilisent la même unité. Contrôler l’indicateur de qualité et la source de chaque observation. Conserver les données manquantes comme telles."
+  thumbnail: "/assets/img/projects/agriworld.webp"
+  thumbnail_alt_en: "Choropleth map and indicator selector in AgriWorld."
+  thumbnail_alt_fr: "Carte choroplèthe et panneau de sélection d’indicateurs dans AgriWorld."
+  architecture_en: "React and TypeScript power the MapLibre interface. Python scripts build and validate the FAOSTAT data used for comparisons."
+  architecture_fr: "React et TypeScript pilotent l’interface MapLibre. Des scripts Python préparent et valident les données FAOSTAT utilisées pour les comparaisons."
+  featured_tech: ["React", "TypeScript", "Python", "MapLibre GL JS"]
 - id: zero-hunger-explorer
   name: "Zero Hunger Explorer"
   collection: agriculture-maps
@@ -116,6 +122,13 @@
     walkthrough: "Dans la source anglaise, chercher « What is an agricultural holding? » (qu’est-ce qu’une exploitation agricole ?). Ouvrir le passage dans le PDF de référence."
     expected: "Un extrait de la définition dans la section The Agricultural Holding (definition), page imprimée 39, avec un lien vers la page correspondante du PDF."
     check: "Vérifier dans le PDF les mots de l’extrait et le numéro imprimé. Pour une question sans rapport avec le document, vérifier que l’outil sait s’abstenir de répondre."
+  thumbnail: "/assets/img/projects/wca-2030-explorer.webp"
+  thumbnail_alt_en: "Search interface for the WCA 2030 guidelines."
+  thumbnail_alt_fr: "Interface de recherche dans les directives WCA 2030."
+  architecture_en: "Vite builds the PWA. Transformers.js supplies browser-side embeddings, while MiniSearch provides keyword retrieval. A service worker caches the app and source assets for offline use."
+  architecture_fr: "Vite construit la PWA. Transformers.js calcule les plongements dans le navigateur et MiniSearch assure la recherche par mots-clés. Un service worker met en cache l’application et ses sources."
+  live_url: "https://bakodramane.github.io/WCA_2030_Explorer/"
+  featured_tech: ["Vite", "Transformers.js", "MiniSearch", "PWA"]
 - id: pipeline-ac-mr-tmr
   name: "AC Metadata Review & Tables of Main Results"
   category_en: "Agricultural census documentation"
@@ -181,6 +194,13 @@
     walkthrough: "Charger le dictionnaire de données d’exemple. Affecter à income le rôle de variable d’intérêt, à district celui d’identifiant du domaine, à edu_rate et urban_pct celui de variables auxiliaires, à survey_weight celui de poids de sondage, à dir_est celui d’estimation directe et à dir_var celui de variance d’échantillonnage. Sélectionner les estimations directes par domaine et les variables auxiliaires de population, puis choisir le modèle EBLUP de Fay–Herriot et afficher le script R."
     expected: "Chercher une recommandation du modèle de Fay–Herriot au niveau des domaines et un code commenté reliant les identifiants aux estimations, aux variances et à la covariable."
     check: "Lire le script généré avant de l’utiliser. Vérifier que la colonne de variance contient bien une variance et que chaque domaine apparaît une seule fois. Comparer les résultats et leur incertitude aux estimations directes."
+  thumbnail: "/assets/img/projects/sae.webp"
+  thumbnail_alt_en: "SAE wizard showing the codebook input options."
+  thumbnail_alt_fr: "Assistant SAE : choix du mode de saisie du dictionnaire de données."
+  architecture_en: "A React and TypeScript wizard runs in the browser, passes data roles to the recommender and produces annotated R or Stata syntax. The installed PWA can work offline."
+  architecture_fr: "Un assistant React et TypeScript transmet les rôles des variables au moteur de recommandation et produit des scripts R ou Stata commentés. La PWA installée fonctionne hors connexion."
+  live_url: "https://bakodramane.github.io/SAE_Syntax_Generator/"
+  featured_tech: ["TypeScript", "React", "R / Stata syntax", "PWA"]
 - id: pima
   name: "PIMA Diabetes Prediction"
   category_en: "Machine learning portfolio"

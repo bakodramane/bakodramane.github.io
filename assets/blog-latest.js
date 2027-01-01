@@ -4,6 +4,9 @@
   const component = document.querySelector('.blog-latest');
   if (!component || !window.fetch || !window.AbortController) return;
 
+  const list = component.querySelector('.blog-latest__articles');
+  if (list.childElementCount) return;
+
   const atom = 'http://www.w3.org/2005/Atom';
   const xmlLanguage = 'http://www.w3.org/XML/1998/namespace';
   const blogOrigin = 'https://aiforstats.org';
@@ -40,7 +43,11 @@
       const url = new URL(link.getAttribute('href'));
       if (url.origin !== blogOrigin || url.username || url.password) return null;
       url.hash = '';
-      return { id: text(entry, 'id'), href: url.href, key: url.pathname.replace(/\/$/, ''), title, date };
+      const summary = document.createElement('template');
+      summary.innerHTML = text(entry, 'summary');
+      summary.content.querySelectorAll('script, style').forEach(element => element.remove());
+      const excerpt = summary.content.textContent.trim().replace(/\s+/g, ' ');
+      return { excerpt: excerpt.length > 165 ? excerpt.slice(0, 162).trimEnd() + '…' : excerpt, id: text(entry, 'id'), href: url.href, key: url.pathname.replace(/\/$/, ''), title, date };
     } catch (error) {
       return null;
     }
@@ -53,7 +60,6 @@
     const entries = elements(feed, 'entry').map(entry => readEntry(entry, feedLanguage))
       .filter(Boolean).sort((a, b) => b.date - a.date);
 
-    const list = component.querySelector('.blog-latest__articles');
     const seenPaths = new Set();
     const seenIds = new Set();
     for (const entry of entries) {
@@ -64,7 +70,6 @@
       const article = document.createElement('article');
       article.className = 'portfolio-tile';
       const time = document.createElement('time');
-      time.className = 'tile-kicker';
       time.dateTime = new Date(entry.date).toISOString();
       time.textContent = dateFormat.format(entry.date);
       const heading = document.createElement('h3');
@@ -72,7 +77,15 @@
       anchor.href = entry.href;
       anchor.textContent = entry.title;
       heading.appendChild(anchor);
-      article.append(time, heading);
+      const label = document.createElement('span');
+      label.className = 'tile-kicker';
+      label.append(lang.toUpperCase() + ' · ', time);
+      article.append(label, heading);
+      if (entry.excerpt) {
+        const description = document.createElement('p');
+        description.textContent = entry.excerpt;
+        article.appendChild(description);
+      }
       list.appendChild(article);
       if (list.childElementCount === 3) break;
     }

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Survey methodology and agricultural statistics"
+title: "Statistician, Data Scientist & Responsible AI"
 description: "Explore Dramane Bako's work in survey methodology, agricultural statistics, data science, AI, research publications and statistical tools."
 lang: en
 locale: en_GB

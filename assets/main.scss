@@ -439,29 +439,46 @@ summary:focus-visible {
   background: #333;
 }
 
-.home-shortcuts,
 .home-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  padding: 1rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
   list-style: none;
   font-size: 0.9rem;
 }
 
-.home-shortcuts {
-  margin: 0.75rem 0 0;
+.home-facts span {
+  display: block;
+  margin-top: 0.25rem;
 }
 
-.home-facts {
-  margin: 1rem 0 0;
+.featured-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.9rem;
 }
 
-.home-shortcuts a,
-.home-facts a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
+.tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.tech-badges li {
+  border: 1px solid var(--line-strong);
+  border-radius: 1em;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
 }
 
 /* ── Sections & Grids ────────────────────────────────────────────────────── */

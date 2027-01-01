@@ -21,20 +21,22 @@ layout: page
 {% include app-actions.html app=app lang=page.lang %}
 <p class="profile-note">{% include independent-project.html lang=page.lang %}</p>
 <section class="experience-block">
-  <h2>{% if is_fr %}Problème et contribution{% else %}Problem and contribution{% endif %}</h2>
+  <h2>{% if is_fr %}Problème et contexte{% else %}Problem and context{% endif %}</h2>
   {% assign challenge_key = 'challenge_' | append: page.lang %}
   <p>{{ app[challenge_key] | escape }}</p>
   <p>{{ detail.role | escape }}</p>
 </section>
 <section class="experience-block">
-  <h2>{% if is_fr %}Choix de conception{% else %}Design decisions{% endif %}</h2>
+  <h2>{% if is_fr %}Architecture technique{% else %}Technical architecture and stack{% endif %}</h2>
+  {% assign architecture_key = 'architecture_' | append: page.lang %}
+  <p>{{ app[architecture_key] | escape }}</p>
   <p>{{ detail.design | escape }}</p>
   {% if app.licence %}
     <p>{% if is_fr %}Licence du logiciel{% else %}Software licence{% endif %} · <a href="{{ app.licence_url | escape }}">{{ app.licence | escape }}</a></p>
   {% endif %}
 </section>
 <section class="experience-block">
-  <h2>{% if is_fr %}Validation et limites{% else %}Validation and limitations{% endif %}</h2>
+  <h2>{% if is_fr %}Validation et contrôles qualité{% else %}Validation and quality controls{% endif %}</h2>
   <p>{{ detail.validation | escape }}</p>
 </section>
 <section class="experience-block">
