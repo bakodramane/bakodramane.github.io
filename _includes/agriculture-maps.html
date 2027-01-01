@@ -7,9 +7,9 @@
       <h2 id="maps-title">{% if maps_fr %}Atlas interactifs de l’agriculture et de l’alimentation{% else %}Interactive agriculture and food atlases{% endif %}</h2>
       <p>{% include independent-project.html lang=include.lang %}</p>
     </div>
-    <a class="section-link" href="{% if maps_fr %}{{ '/apps-fr/#agriworld' | relative_url }}{% else %}{{ '/apps/#agriworld' | relative_url }}{% endif %}">{% if maps_fr %}Toutes les applications{% else %}Explore applications{% endif %} →</a>
+    <a class="section-link" href="{% if maps_fr %}{{ '/apps-fr/#agrinexus' | relative_url }}{% else %}{{ '/apps/#agrinexus' | relative_url }}{% endif %}">{% if maps_fr %}Toutes les applications{% else %}Explore applications{% endif %} →</a>
   </div>
-  <div class="portfolio-grid portfolio-grid--four">
+  <div class="portfolio-grid portfolio-grid--three">
     {% for app in map_apps %}
     <article class="portfolio-tile">
       <span class="tile-kicker">{% if maps_fr %}{{ app.category_fr }}{% else %}{{ app.category_en }}{% endif %}</span>
