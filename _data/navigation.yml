@@ -9,10 +9,9 @@ en:
     url: /publications/
   - label: Projects & Apps
     url: /projects/
-    match: [/projects/, /apps/]
+    match: [/projects/, /apps/, /work/]
   - label: AI Blog
-    url: https://aiforstats.org/
-    external: true
+    url: /insights/
   - label: Contact
     url: /contact/
 fr:
@@ -26,9 +25,8 @@ fr:
     url: /publications-fr/
   - label: Projets et outils
     url: /projects-fr/
-    match: [/projects-fr/, /apps-fr/]
+    match: [/projects-fr/, /apps-fr/, /fr/realisations/]
   - label: Blog IA
-    url: https://aiforstats.org/fr/accueil/
-    external: true
+    url: /insights-fr/
   - label: Contact
     url: /contact-fr/

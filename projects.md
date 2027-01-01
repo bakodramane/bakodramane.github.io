@@ -5,6 +5,7 @@ title: "Professional Projects & Programmes"
 description: "Selected statistical development programmes and methodological contributions by Dramane Bako, including WCA 2030 and 50x2030."
 permalink: /projects/
 lang: en
+locale: en_GB
 translation_en: /projects/
 translation_fr: /projects-fr/
 ---
@@ -44,7 +45,7 @@ translation_fr: /projects-fr/
 </section>
 
 <section class="portfolio-section">
-  <div class="portfolio-section__head"><div><p class="eyebrow">Practical innovation</p><h2>Open-source projects &amp; statistical applications</h2></div><a class="section-link" href="{{ '/apps/' | relative_url }}">Explore applications →</a></div>
+  <div class="portfolio-section__head"><div><p class="eyebrow">Practical innovation</p><h2>Independent statistical applications</h2></div><a class="section-link" href="{{ '/apps/' | relative_url }}">Explore applications →</a></div>
   <p>Beyond large statistical programmes, I develop tools that put statistical methods into practice. Each application has a public code repository and a description of the problem it addresses.</p>
   <div class="portfolio-grid portfolio-grid--three"><article class="portfolio-tile"><h3>Survey data quality</h3><p>Reproducible cleaning, validation and imputation scripts.</p><a class="text-action" href="{{ '/apps/#data-cleaning' | relative_url }}">View app →</a></article><article class="portfolio-tile"><h3>Small area estimation</h3><p>Statistical scripting tools for applied domain estimation.</p><a class="text-action" href="{{ '/apps/#sae' | relative_url }}">View app →</a></article><article class="portfolio-tile"><h3>Statistical knowledge access</h3><p>Offline exploration of agricultural census guidelines.</p><a class="text-action" href="{{ '/apps/#wca-2030-explorer' | relative_url }}">View app →</a></article></div>
 </section>

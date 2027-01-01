@@ -1,0 +1,13 @@
+<div class="portfolio-grid {% if include.compact %}portfolio-grid--four{% else %}portfolio-grid--two expertise-grid{% endif %}">
+  {% for area in site.data.capabilities %}
+    {% assign detail = area[include.lang] %}
+    <article class="portfolio-tile"{% unless include.compact %} id="{{ area.id }}"{% endunless %}>
+      {% if include.compact %}<h3>{{ detail.title | escape }}</h3>{% else %}<h2>{{ detail.title | escape }}</h2>{% endif %}
+      <p>{{ detail.summary | escape }}</p>
+      {% unless include.compact %}
+        <p>{{ detail.example | escape }}</p>
+        <a class="text-action" href="{{ detail.url | relative_url }}">{{ detail.link | escape }} <span aria-hidden="true">→</span></a>
+      {% endunless %}
+    </article>
+  {% endfor %}
+</div>

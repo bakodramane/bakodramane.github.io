@@ -1,0 +1,17 @@
+- id: nexford-mba
+  school: Nexford University
+  en:
+    name: MBA, specialisation in Artificial Intelligence
+    short: MBA with AI specialisation
+    status: completed
+  fr:
+    name: MBA, spécialisation en intelligence artificielle
+    short: MBA, spécialisation en IA
+    status: diplôme obtenu
+- id: mccombs-programme
+  school: The University of Texas at Austin, McCombs School of Business
+  official_title: Post Graduate Program in Generative AI for Business Applications
+  en:
+    status: completed
+  fr:
+    status: formation achevée

@@ -1,0 +1,8 @@
+# Owner checklist before publishing the portfolio
+
+- Review the bilingual branch and confirm the wording of personal roles, programme contributions and qualifications. Confirm any dates or additional degrees before adding them. Approve a short public CV separately if you want to add a download, and supply any approved app screenshots and replacement social card artwork.
+- After an approved deployment, use Google Search Console URL Inspection on the English and French homepages and representative case studies. Confirm the selected canonicals, submit the production sitemap, and recheck indexing after Google recrawls the URLs.
+- Check external links in a normal browser, including both blog languages, the Atom feed, professional profiles, and the project-site demos. Verify the app walkthroughs against current deployments and retest after app releases.
+- If a custom domain becomes desirable, first inventory existing project-site URLs and backlinks. Check how a user-site custom domain would affect those projects, their base paths, HTTPS, redirects, canonicals, alternate links and sitemap. Test a representative project and prepare a rollback before changing DNS or Pages settings.
+- Consider giving the three featured app repositories consistent README introductions, a verified live link when available, a licence, a reproducible example and validation limitations. Review GitHub pins so they match the projects you want visitors to see first.
+- Add a dedicated AI engineering section only when public projects substantiate it. Keep blog scheduling and account configuration with the respective owners.
