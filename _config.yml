@@ -52,6 +52,7 @@ defaults:
       sitemap: false
 exclude:
   - README.md
+  - AGENTS.md
   - docs
   - scripts
   - Gemfile
