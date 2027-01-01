@@ -2,7 +2,7 @@
 """Check internal links in a built Jekyll site using only the Python standard library.
 
 Supports custom domain/root hosting and index.html directory permalinks.
-Checks that internal targets and same-page or cross-page anchors exist.
+Checks local links and assets, unique HTML IDs, and anchor targets.
 External links are deliberately excluded (they require separate live monitoring).
 """
 from __future__ import annotations
@@ -36,15 +36,29 @@ class LinkParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids: set[str] = set()
         self.links: list[tuple[str, int]] = []
+        self.assets: list[tuple[str, int]] = []
+        self.duplicate_ids: list[tuple[str, int]] = []
+        self.element_ids: set[str] = set()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        line = self.getpos()[0]
         if a.get("id"):
-            self.ids.add(a["id"])
+            identifier = a["id"]
+            if identifier in self.element_ids:
+                self.duplicate_ids.append((identifier, line))
+            self.element_ids.add(identifier)
+            self.ids.add(identifier)
         if tag == "a" and a.get("name"):
             self.ids.add(a["name"])
         if tag == "a" and a.get("href"):
-            self.links.append((a["href"], self.getpos()[0]))
+            self.links.append((a["href"], line))
+        if tag in {"img", "script", "source"} and a.get("src"):
+            self.assets.append((a["src"], line))
+        if tag == "link" and a.get("href") and a.get("rel", "") in {"stylesheet", "icon"}:
+            self.assets.append((a["href"], line))
+        if tag == "meta" and a.get("property") == "og:image" and a.get("content"):
+            self.assets.append((a["content"], line))
 
 def main() -> int:
     parser = argparse.ArgumentParser()
@@ -66,7 +80,11 @@ def main() -> int:
     failures: list[str] = []
     checked = 0
     for file, page in pages.items():
-        for href, line in page.links:
+        failures.extend(
+            f"{file.relative_to(site)}:{line}: duplicate id: {identifier}"
+            for identifier, line in page.duplicate_ids
+        )
+        for href, line in page.links + page.assets:
             parts = urlsplit(href.strip())
             if parts.scheme and parts.scheme not in ("http", "https"):
                 continue
@@ -104,13 +122,13 @@ def main() -> int:
                 if target not in pages or anchor not in pages[target].ids:
                     failures.append(f"{file.relative_to(site)}:{line}: missing fragment: {href}")
 
-    print(f"Checked {checked} internal links on {len(pages)} HTML pages.")
+    print(f"Checked {checked} internal links and asset references on {len(pages)} HTML pages.")
     if failures:
         for issue in failures[:100]:
             print(issue, file=sys.stderr)
-        print(f"{len(failures)} broken internal link(s) detected.", file=sys.stderr)
+        print(f"{len(failures)} internal link, asset or ID issue(s) detected.", file=sys.stderr)
         return 1
-    print("All tested internal targets and anchors resolve.")
+    print("All tested targets and anchors resolve. HTML IDs are unique.")
     return 0
 
 if __name__ == "__main__":

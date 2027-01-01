@@ -5,6 +5,7 @@ title: "Blog IA et analyses"
 description: "Découvrez le blog indépendant et bilingue sur l'IA pour la statistique officielle de Dramane Bako."
 permalink: /insights-fr/
 lang: fr
+locale: fr_FR
 translation_en: /insights/
 translation_fr: /insights-fr/
 ---

@@ -5,6 +5,22 @@
    Dramane Bako — Editorial Professional Portfolio Design System
    ========================================================================== */
 
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 :root {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -328,7 +344,9 @@ summary:focus-visible {
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
+  min-height: 2rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .text-action:hover,
@@ -374,7 +392,6 @@ summary:focus-visible {
 .portfolio-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
   gap: 16px clamp(26px, 5vw, 68px);
   align-items: start;
   padding-block: clamp(12px, 2.4vw, 32px) clamp(34px, 4vw, 56px);
@@ -397,13 +414,7 @@ summary:focus-visible {
   line-height: 1.55;
 }
 
-.portfolio-hero__support {
-  max-width: 48ch;
-  margin: 0;
-}
-
 .portfolio-hero__photo {
-  grid-area: 1 / 2 / span 2;
   align-self: center;
   display: block;
   width: 100%;
@@ -419,8 +430,38 @@ summary:focus-visible {
   margin-top: 24px;
 }
 
-.portfolio-hero__details .text-action {
-  min-height: 44px;
+.portfolio-hero .button--primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.portfolio-hero .button--primary:hover {
+  background: #333;
+}
+
+.home-shortcuts,
+.home-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.home-shortcuts {
+  margin: 0.75rem 0 0;
+}
+
+.home-facts {
+  margin: 1rem 0 0;
+}
+
+.home-shortcuts a,
+.home-facts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
 }
 
 /* ── Sections & Grids ────────────────────────────────────────────────────── */
@@ -1458,12 +1499,11 @@ summary:focus-visible {
 @media (max-width: 900px) {
   .portfolio-hero {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
     gap: 18px;
   }
 
   .portfolio-hero__photo {
-    grid-area: auto;
+    max-width: 24rem;
   }
 
   .portfolio-grid--three,
@@ -1522,10 +1562,6 @@ summary:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .app-case__header .button {
-    width: 100%;
-  }
-
   .project-case,
   .app-case,
   .pub-section {
@@ -1558,4 +1594,123 @@ summary:focus-visible {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+@page career-summary {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  .print-summary .site-header,
+  .print-summary .site-footer,
+  .print-summary .skip-link,
+  .print-summary .page-header .eyebrow {
+    display: none;
+  }
+
+  .print-summary {
+    page: career-summary;
+    color: #000;
+    font: 11pt/1.35 Arial, sans-serif;
+  }
+
+  .print-summary .page-content,
+  .print-summary .wrapper {
+    padding: 0;
+  }
+
+  .print-summary .page-header {
+    margin-bottom: 8pt;
+    padding-bottom: 6pt;
+  }
+
+  .print-summary .page-title {
+    font-size: 24pt;
+  }
+
+  .print-summary .page-lede {
+    margin-bottom: 10pt;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  .print-summary .experience-block {
+    break-inside: avoid;
+    padding: 8pt 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #aaa;
+  }
+
+  .print-summary .experience-block h2 {
+    margin: 0 0 4pt;
+    font-size: 15pt;
+  }
+
+  .print-summary .experience-block p:not(.eyebrow),
+  .print-summary .profile-list li {
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  .print-summary .profile-list {
+    display: block;
+    margin: 0;
+  }
+
+  .print-summary .profile-list li {
+    padding: 2pt 0;
+    border: 0;
+  }
+
+  .print-summary .career-links,
+  .print-summary .profile-note {
+    margin: 6pt 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .print-summary h2 {
+    break-after: avoid;
+  }
+
+  .print-summary .career-links a[href^="https://"]::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+  }
+}
+
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.featured-work .portfolio-tile {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-work .app-actions {
+  margin-top: auto;
+}
+
+.app-output {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+#agriculture-maps > .text-action {
+  margin-top: 1rem;
+}
+
+.featured-publication__topic {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.blog-latest__articles a {
+  overflow-wrap: anywhere;
 }

@@ -1,39 +1,44 @@
 {% comment %}
-  Featured publications shared by the home pages and the publications catalogue.
-  Each marker is a unique fragment of a publication URL in _data/publications.yml.
+  Featured publications shared by the homepages and the publications catalogue.
+  Selection uses exact publication URLs and keeps the configured order for ties.
   Params: lang ("en" | "fr"), link_label (optional).
 {% endcomment %}
-{% assign featured_markers = "10.1080/00220388.2026.2628674|sji210905|10.4060/cc4444en|sji210913" | split: "|" %}
 {% if include.lang == "fr" %}
   {% assign featured_label = include.link_label | default: "Consulter la publication" %}
 {% else %}
   {% assign featured_label = include.link_label | default: "Read publication" %}
 {% endif %}
 <div class="featured-publications">
-  {% for marker in featured_markers %}
-    {% for topic in site.data.publications.topics %}
-      {% for pub in topic.publications %}
-        {% if pub.url contains marker %}
-          {% assign pub_type_label = pub.type %}
-          {% if include.lang == "fr" %}
-            {% case pub.type %}
-              {% when "Journal article" %}{% assign pub_type_label = "Article de revue" %}
-              {% when "Working paper" %}{% assign pub_type_label = "Document de travail" %}
-              {% when "Guideline" %}{% assign pub_type_label = "Directive" %}
-              {% when "Conference paper" %}{% assign pub_type_label = "Communication" %}
-              {% when "Handbook" %}{% assign pub_type_label = "Manuel" %}
-              {% when "Report" %}{% assign pub_type_label = "Rapport" %}
-              {% when "Technical report" %}{% assign pub_type_label = "Rapport technique" %}
-              {% when "Data report" %}{% assign pub_type_label = "Rapport de données" %}
-            {% endcase %}
-          {% endif %}
-          <article class="featured-publication">
-            <p class="eyebrow">{{ pub.year }} · {{ pub_type_label }}</p>
-            <p class="featured-publication__citation">{% include publication-citation.html citation=pub.citation %}</p>
-            <a class="text-action" href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ featured_label }} <span aria-hidden="true">↗</span></a>
-          </article>
-        {% endif %}
-      {% endfor %}
-    {% endfor %}
+  {% for selection in site.data.featured_publications %}
+    {% assign topic = site.data.publications.topics | where: 'id', selection.topic | first %}
+    {% assign pub = topic.publications | where: 'url', selection.url | first %}
+    {% assign featured_topic = topic.title %}
+    {% assign featured_takeaway = selection.takeaway_en %}
+    {% if include.lang == 'fr' %}
+      {% assign featured_topic = site.data.publication_topics_fr[topic.id].title | default: topic.title %}
+      {% assign featured_takeaway = selection.takeaway_fr %}
+    {% endif %}
+    {% if pub %}
+      {% assign pub_type_label = pub.type %}
+      {% if include.lang == "fr" %}
+        {% case pub.type %}
+          {% when "Journal article" %}{% assign pub_type_label = "Article de revue" %}
+          {% when "Working paper" %}{% assign pub_type_label = "Document de travail" %}
+          {% when "Guideline" %}{% assign pub_type_label = "Directive" %}
+          {% when "Conference paper" %}{% assign pub_type_label = "Communication" %}
+          {% when "Handbook" %}{% assign pub_type_label = "Manuel" %}
+          {% when "Report" %}{% assign pub_type_label = "Rapport" %}
+          {% when "Technical report" %}{% assign pub_type_label = "Rapport technique" %}
+          {% when "Data report" %}{% assign pub_type_label = "Rapport de données" %}
+        {% endcase %}
+      {% endif %}
+      <article class="featured-publication" data-year="{{ pub.year }}">
+        <p class="eyebrow">{{ pub.year }} · {{ pub_type_label }}</p>
+        <p class="featured-publication__topic">{{ featured_topic | escape }}</p>
+        <p class="featured-publication__citation">{% include publication-citation.html citation=pub.citation %}</p>
+        <p>{{ featured_takeaway | escape }}</p>
+        <a class="text-action" href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ featured_label }} <span aria-hidden="true">↗</span></a>
+      </article>
+    {% endif %}
   {% endfor %}
 </div>

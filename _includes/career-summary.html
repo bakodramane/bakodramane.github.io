@@ -1,0 +1,49 @@
+<div class="career-summary">
+{% if include.lang == 'fr' %}
+  <p class="page-lede">Dramane Bako · Statisticien, data scientist et spécialiste des méthodes d’enquête. Je contribue à la conception de méthodes pour les recensements et les enquêtes agricoles et développe des outils qui facilitent leur mise en pratique.</p>
+  <section class="experience-block">
+    <h2>Recensements agricoles</h2>
+    <p>Pour aider les équipes nationales à appliquer des définitions communes, j’ai contribué aux travaux méthodologiques sur les exploitations agricoles, les questionnaires et la tabulation. Le programme et ses publications documentent ces travaux collectifs.</p>
+    <p><a href="{{ '/projects-fr/#wca-2030-fr' | relative_url }}">Programme mondial du recensement de l’agriculture</a></p>
+  </section>
+  <section class="experience-block">
+    <h2>Enquêtes intégrées et indicateurs de l’ODD 2</h2>
+    <p>J’ai travaillé sur la méthodologie des enquêtes agricoles intégrées, de l’échantillonnage à la collecte et à la production d’indicateurs. J’ai cosigné un article sur les difficultés rencontrées par les pays et les enseignements de l’Initiative 50x2030 pour la mesure de l’ODD 2.</p>
+    <p><a href="{{ '/projects-fr/#50x2030-fr' | relative_url }}">Initiative 50x2030</a> · <a href="https://content.iospress.com/articles/statistical-journal-of-the-iaos/sji210913">Article sur les indicateurs de l’ODD 2</a></p>
+  </section>
+  <section class="experience-block">
+    <h2>Recherche et logiciels statistiques</h2>
+    <p>Pour estimer des populations agricoles à partir d’une base aréolaire, j’ai cosigné un document de travail de la FAO sur les méthodes d’estimation. Je développe aussi des outils statistiques reproductibles, dont AgriWorld, un atlas indépendant qui rend visibles les sources et les périodes de référence.</p>
+    <p><a href="https://doi.org/10.4060/cc4444en">Document de travail de la FAO</a> · <a href="{{ '/fr/realisations/agriworld/' | relative_url }}">Étude de cas AgriWorld</a></p>
+  </section>
+  <section class="experience-block" id="education">
+    <h2>Formation achevée</h2>
+    {% include qualifications.html lang=include.lang %}
+  </section>
+  <p class="career-links"><a href="{{ '/contact-fr/' | relative_url }}">Contact</a> · <a href="https://www.linkedin.com/in/bakodramane/" rel="me">LinkedIn</a> · <a href="https://github.com/bakodramane" rel="me">GitHub</a></p>
+  <p class="profile-note">Les opinions exprimées sont personnelles et ne représentent aucune institution.</p>
+{% else %}
+  <p class="page-lede">Dramane Bako · Statistician, data scientist and survey methodologist. I contribute to survey and census methods for agricultural statistics and develop tools that help practitioners apply them.</p>
+  <section class="experience-block">
+    <h2>Agricultural censuses</h2>
+    <p>To help national teams apply common definitions, I contributed to methodological work on agricultural holdings, questionnaires and tabulation. The programme and its publications document this collective work.</p>
+    <p><a href="{{ '/projects/#wca-2030' | relative_url }}">World Programme for the Census of Agriculture</a></p>
+  </section>
+  <section class="experience-block">
+    <h2>Integrated surveys and SDG 2 indicators</h2>
+    <p>I worked on integrated agricultural survey methodology, from sampling and data collection to indicator production. I co-authored a paper on country challenges and lessons from the 50x2030 Initiative for measuring SDG 2.</p>
+    <p><a href="{{ '/projects/#50x2030' | relative_url }}">50x2030 Initiative</a> · <a href="https://content.iospress.com/articles/statistical-journal-of-the-iaos/sji210913">Paper on SDG 2 indicators</a></p>
+  </section>
+  <section class="experience-block">
+    <h2>Research and statistical software</h2>
+    <p>To estimate agricultural populations from an area frame, I co-authored an FAO working paper on estimation methods. I also develop reproducible statistical tools, including AgriWorld, an independent atlas that makes data sources and reference periods visible.</p>
+    <p><a href="https://doi.org/10.4060/cc4444en">FAO working paper</a> · <a href="{{ '/work/agriworld/' | relative_url }}">AgriWorld case study</a></p>
+  </section>
+  <section class="experience-block" id="education">
+    <h2>Completed education and training</h2>
+    {% include qualifications.html lang=include.lang %}
+  </section>
+  <p class="career-links"><a href="{{ '/contact/' | relative_url }}">Contact</a> · <a href="https://www.linkedin.com/in/bakodramane/" rel="me">LinkedIn</a> · <a href="https://github.com/bakodramane" rel="me">GitHub</a></p>
+  <p class="profile-note">Views are personal and do not represent any institution.</p>
+{% endif %}
+</div>

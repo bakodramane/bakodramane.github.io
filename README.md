@@ -17,31 +17,37 @@ Bilingual (English/French) professional portfolio, built with Jekyll on GitHub P
 Requires Ruby and Bundler compatible with the `github-pages` gem.
 
 ```sh
-bundle install
+bundle check || bundle install
 bundle exec jekyll serve
 ```
 
 Open `http://127.0.0.1:4000/`. Before opening or merging a PR, run:
 
 ```sh
-bundle exec jekyll build
+JEKYLL_ENV=production bundle exec jekyll build
 python3 scripts/check_site_links.py _site
+python3 scripts/check_migration.py _site
+bundle exec ruby scripts/check_portfolio.rb _site
+git diff --check
 ```
 
-The CI workflow runs these checks on pull requests and updates to `main`.
+CI builds with the production origin and runs the site, migration and bilingual checks on pull requests and updates to `main`.
 
 `Gemfile.lock` lists both the Windows (`x64-mingw-ucrt`) and Linux (`x86_64-linux`) platforms so the same lockfile installs locally and in CI. On another platform (for example macOS), run `bundle lock --add-platform <platform>` once and commit the result.
 
 ## Shared includes
 
-- `_includes/featured-publications.html` — featured research on both home pages and the publications pages; edit the marker list there to change the selection.
+- `_includes/featured-publications.html` — featured research on both home pages and the publications pages; edit the ordered list in `_data/featured_publications.yml` to change the selection.
 - `_includes/publication-citation.html` — renders a citation and highlights the author's name.
-- `_includes/blog-latest.html` — the latest three blog articles on each home page, read from the blog's feed in the browser, with a static link panel as fallback.
+- `_includes/blog-latest.html` — up to three distinct articles in the current language, read from the Atom feed. The static invitation is always available.
 
 ## Content maintenance
 
-- Pair portfolio pages using `translation_en` and `translation_fr`.
-- Edit publication citations and app descriptions in their YAML source files.
+- Pair portfolio pages using `lang`, `locale`, `translation_en` and `translation_fr`. Keep permalinks and established anchors stable. Check both versions after editing a shared template.
+- In `_data/apps.yml`, use a unique `featured_order` for each of the three homepage examples. Add both case routes and both localised detail blocks. The paired files in `work/` use the shared case-study layout. Add live or licence links only after confirming them.
+- Edit citations in `_data/publications.yml`. In `_data/featured_publications.yml`, use each exact citation URL once, supply the matching topic ID and translate the practical takeaway. Order newest first and preserve the existing order within a year.
+- Edit confirmed training in `_data/qualifications.yml`. The two career summaries are the printable HTML alternative to a CV download. Before adding a PDF, obtain owner approval for the public copy and verify its language, selectable text, size, metadata, links and privacy. Put only the approved file under `assets/`, label the language if only one version is available and keep the direct HTML career links on both homepages.
+- The local Inter and Source Serif 4 Latin variable fonts are from Fontsource 6.0.3. Their SIL Open Font Licences are under `assets/fonts/`.
 - Keep professional claims and academic credentials accurate and distinguish author roles from institutional publications.
 - Do not insert fabricated photos, unavailable demos, performance metrics or unverified scholarly IDs.
 - See `docs/content-guidelines.md` and `docs/portfolio-content-review.md`.

@@ -6,19 +6,21 @@
   <link rel="alternate" hreflang="x-default" href="{{ english_url | absolute_url }}">
 {% endif %}
 {% if page.is_profile_home or page.is_profile_about %}
+{% if page.lang == 'fr' %}
+  {% assign person_description = 'Statisticien et data scientist spécialisé dans les méthodes d’enquête, la statistique agricole et officielle et l’IA responsable.' %}
+{% else %}
+  {% assign person_description = 'Statistician and data scientist working on survey methodology, agricultural and official statistics, and responsible AI.' %}
+{% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Dramane Bako",
-  "url": "{{ '/' | absolute_url }}",
-  "description": "Statistician and data scientist working on survey methodology, agricultural statistics, official statistics and responsible AI.",
-  "sameAs": [
-    "https://www.linkedin.com/in/bakodramane/",
-    "https://www.researchgate.net/profile/Dramane-Bako",
-    "https://github.com/bakodramane"
-  ],
-  "knowsAbout": ["Official statistics", "Survey methodology", "Agricultural statistics", "Data science", "Responsible AI"]
+  "@id": {{ '/#dramane-bako' | absolute_url | jsonify }},
+  "name": {{ site.author.name | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "image": {{ '/assets/img/dramane-bako.jpeg' | absolute_url | jsonify }},
+  "description": {{ person_description | jsonify }},
+  "sameAs": {{ site.social.links | jsonify }}
 }
 </script>
 {% endif %}

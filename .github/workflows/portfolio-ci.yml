@@ -20,8 +20,10 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
       - name: Build site
-        run: bundle exec jekyll build
+        run: JEKYLL_ENV=production bundle exec jekyll build
       - name: Check built internal links
         run: python3 scripts/check_site_links.py _site
       - name: Check staged blog migration
         run: python3 scripts/check_migration.py _site
+      - name: Check bilingual pages and featured content
+        run: bundle exec ruby scripts/check_portfolio.rb _site

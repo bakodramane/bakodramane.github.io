@@ -26,8 +26,8 @@ lang: en
 (function () {
   // The blog kept its old paths, so offer the same path on the blog site.
   var path = window.location.pathname;
-  if (path === '/' || path.indexOf('/ai-official-statistics/') === 0) return;
+  if (path === '/' || path === '/404.html' || path.indexOf('/ai-official-statistics/') === 0) return;
   var link = document.getElementById('blog-equivalent');
-  if (link) link.href = {{ site.blog_base | jsonify }} + path;
+  if (link) link.href = {{ site.blog_base | jsonify }} + path + window.location.search + window.location.hash;
 }());
 </script>

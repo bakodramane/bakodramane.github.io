@@ -1,6 +1,6 @@
-title: "Dramane Bako | Statistician, Data Scientist & Researcher"
+title: "Dramane Bako"
 tagline: "Official statistics, survey methodology, agricultural statistics and responsible AI"
-description: "Professional and academic portfolio of Dramane Bako, statistician and data scientist. Research, agricultural surveys, statistical methodology and open-source work."
+description: "Professional and academic portfolio of Dramane Bako, statistician and data scientist. Research, agricultural surveys, statistical methodology and statistical software."
 url: "https://bakodramane.github.io"
 baseurl: ""
 # The independent blog moved from bakodramane.github.io/ai-official-statistics/
@@ -15,9 +15,6 @@ author:
   name: "Dramane Bako"
   email:
   url: "https://bakodramane.github.io/about/"
-twitter:
-  username:
-  card: summary_large_image
 social:
   name: "Dramane Bako"
   links:
@@ -25,7 +22,6 @@ social:
     - "https://www.researchgate.net/profile/Dramane-Bako"
     - "https://github.com/bakodramane"
 logo: "/assets/img/social-preview.png"
-image: "/assets/img/social-preview.png"
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
 header_pages:
@@ -44,6 +40,14 @@ collections:
   legacy:
     output: true
 defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image:
+        path: "/assets/img/social-preview.png"
+        width: 1200
+        height: 630
   - scope:
       path: ""
       type: "legacy"

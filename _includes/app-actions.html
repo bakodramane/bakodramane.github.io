@@ -1,0 +1,23 @@
+{% assign action_app = include.app %}
+{% assign case_key = 'case_' | append: include.lang %}
+{% assign case_url = action_app[case_key] %}
+{% if include.lang == 'fr' %}
+  {% assign live_label = 'Application en ligne' %}
+  {% assign repo_label = 'Code source' %}
+  {% assign case_label = 'Étude de cas' %}
+{% else %}
+  {% assign live_label = 'Live app' %}
+  {% assign repo_label = 'Source code' %}
+  {% assign case_label = 'Case study' %}
+{% endif %}
+<div class="app-actions">
+  {% if case_url and include.show_case %}
+    <a class="button button--primary" href="{{ case_url | relative_url }}" aria-label="{{ case_label }} – {{ action_app.name | escape }}">{{ case_label }}</a>
+  {% endif %}
+  {% if action_app.live_url %}
+    <a class="button" href="{{ action_app.live_url | escape }}" aria-label="{{ live_label }} – {{ action_app.name | escape }}">{{ live_label }} <span aria-hidden="true">↗</span></a>
+  {% endif %}
+  {% if action_app.repository %}
+    <a class="button" href="{{ action_app.repository | escape }}" aria-label="{{ repo_label }} – {{ action_app.name | escape }}">{{ repo_label }} <span aria-hidden="true">↗</span></a>
+  {% endif %}
+</div>

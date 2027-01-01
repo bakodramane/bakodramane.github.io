@@ -1,0 +1,89 @@
+{% assign lang = include.lang %}
+{% assign is_fr = false %}
+{% if lang == 'fr' %}
+  {% assign is_fr = true %}
+  {% assign about = '/about-fr/' %}
+  {% assign career = '/experience-fr/' %}
+  {% assign research = '/publications-fr/' %}
+  {% assign contact = '/contact-fr/' %}
+  {% assign apps = '/apps-fr/' %}
+  {% assign fields = '/expertise-fr/' %}
+  {% assign programme = '/projects-fr/#wca-2030-fr' %}
+  {% assign atlases = '/projects-fr/#agriculture-maps' %}
+{% else %}
+  {% assign about = '/about/' %}
+  {% assign career = '/experience/' %}
+  {% assign research = '/publications/' %}
+  {% assign contact = '/contact/' %}
+  {% assign apps = '/apps/' %}
+  {% assign fields = '/expertise/' %}
+  {% assign programme = '/projects/#wca-2030' %}
+  {% assign atlases = '/projects/#agriculture-maps' %}
+{% endif %}
+<section class="portfolio-hero" aria-labelledby="home-title">
+  <div class="portfolio-hero__copy">
+    <p class="eyebrow">{% if is_fr %}Statisticien · Data scientist · Spécialiste des méthodes d’enquête{% else %}Statistician · Data scientist · Survey methodologist{% endif %}</p>
+    <h1 id="home-title">Dramane Bako</h1>
+    <p class="portfolio-hero__lead">{% if is_fr %}J’aide les équipes statistiques à concevoir des enquêtes et à interpréter les données agricoles. Je développe des outils qui facilitent la reproduction des analyses et je publie des articles sur l’utilisation responsable de l’IA en statistique officielle.{% else %}I help statistical teams design surveys and make sense of agricultural data. I build tools that make analysis easier to reproduce and write about how to use AI responsibly in official statistics.{% endif %}</p>
+    <div class="portfolio-actions">
+      <a class="button button--primary" href="#featured-work">{% if is_fr %}Découvrir mes réalisations{% else %}Explore my work{% endif %}</a>
+      <a class="button" href="{{ career | relative_url }}">{% if is_fr %}Parcours professionnel{% else %}Career summary{% endif %}</a>
+    </div>
+    <ul class="home-shortcuts">
+      <li><a href="{{ about | relative_url }}">{% if is_fr %}Mon profil{% else %}About me{% endif %}</a></li>
+      <li><a href="{{ research | relative_url }}">Publications</a></li>
+      <li><a href="{{ contact | relative_url }}">Contact</a></li>
+    </ul>
+  </div>
+  {% include profile-photo.html %}
+</section>
+
+{% assign mba = site.data.qualifications | where: 'id', 'nexford-mba' | first %}
+<ul class="home-facts">
+  <li><a href="{{ programme | relative_url }}">{% if is_fr %}Programme mondial du recensement de l’agriculture{% else %}World Programme for the Census of Agriculture{% endif %}</a></li>
+  <li><a href="{{ career | relative_url }}#education">{{ mba[lang].short | escape }}</a></li>
+  <li><a href="{{ research | relative_url }}#survey-methodology">{% if is_fr %}Estimation des populations agricoles à partir d’une base aréolaire{% else %}Agricultural population estimates using an area frame{% endif %}</a></li>
+</ul>
+
+<section class="portfolio-section" id="featured-work" aria-labelledby="work-title">
+  <div class="portfolio-section__head" id="tools-title">
+    <h2 id="work-title">{% if is_fr %}Réalisations sélectionnées{% else %}Selected work{% endif %}</h2>
+    <a class="section-link" href="{{ apps | relative_url }}">{% if is_fr %}Toutes les applications{% else %}All applications{% endif %} <span aria-hidden="true">→</span></a>
+  </div>
+  {% include featured-work.html lang=lang %}
+  <p id="agriculture-maps"><a class="text-action" id="maps-title" href="{{ atlases | relative_url }}">{% if is_fr %}Voir les atlas de l’agriculture et de l’alimentation{% else %}Explore the agriculture and food atlases{% endif %} <span aria-hidden="true">→</span></a></p>
+</section>
+
+<section class="portfolio-section" aria-labelledby="expertise-title">
+  <div class="portfolio-section__head">
+    <h2 id="expertise-title">{% if is_fr %}Domaines d’expertise{% else %}Areas of expertise{% endif %}</h2>
+    <a class="section-link" href="{{ fields | relative_url }}">{% if is_fr %}Toutes les expertises{% else %}Explore expertise{% endif %} <span aria-hidden="true">→</span></a>
+  </div>
+  {% include capabilities.html lang=lang compact=true %}
+</section>
+
+<section class="portfolio-section" aria-labelledby="{{ include.publications_id }}">
+  <div class="portfolio-section__head">
+    <h2 id="{{ include.publications_id }}">{% if is_fr %}Publications sélectionnées{% else %}Selected publications{% endif %}</h2>
+    <a class="section-link" href="{{ research | relative_url }}">{% if is_fr %}Toutes les publications{% else %}Full bibliography{% endif %} <span aria-hidden="true">→</span></a>
+  </div>
+  {% include featured-publications.html lang=lang %}
+</section>
+
+<section class="portfolio-section portfolio-section--insights portfolio-blog-gateway" aria-labelledby="insights-title">
+  <div class="portfolio-section__head">
+    <div>
+      <h2 id="insights-title">{% if is_fr %}L’IA pour la statistique officielle{% else %}AI for Official Statistics{% endif %}</h2>
+      <p>{% if is_fr %}Veille et méthodes sur l’utilisation responsable de l’IA dans les enquêtes, les recensements et la statistique officielle.{% else %}Research updates and practical methods for responsible AI in surveys, censuses and official statistics.{% endif %}</p>
+    </div>
+  </div>
+  {% include blog-latest.html lang=lang %}
+</section>
+
+<section class="portfolio-contact-banner">
+  <div>
+    <h2>{% if is_fr %}Échanges et collaborations{% else %}Contact and collaboration{% endif %}</h2>
+    <p>{% if is_fr %}Pour une question de méthode, une collaboration de recherche ou une invitation à intervenir.{% else %}For a methodological question, a research collaboration or a speaking invitation.{% endif %}</p>
+  </div>
+  <a class="button button--primary" href="{{ contact | relative_url }}">{% if is_fr %}Me contacter{% else %}Get in touch{% endif %} <span aria-hidden="true">→</span></a>
+</section>

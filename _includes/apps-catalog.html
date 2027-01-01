@@ -12,7 +12,9 @@
   <a class="is-active" aria-current="page" href="{{ apps_url | relative_url }}">{% if is_fr %}Applications et outils{% else %}Apps &amp; tools{% endif %}</a>
 </nav>
 
-<p class="page-lede">{% if is_fr %}Applications et projets open source liés aux statistiques agricoles, aux enquêtes, à la qualité des données et à la science des données. Chaque fiche renvoie au code source public.{% else %}Open-source applications and portfolio projects for agricultural statistics, surveys, data quality and data science. Each entry links to its public source code.{% endif %}</p>
+<p class="page-lede">{% if is_fr %}Applications et projets indépendants liés aux statistiques agricoles, aux enquêtes, à la qualité des données et à la science des données. Les fiches renvoient au code source public.{% else %}Independent applications and portfolio projects for agricultural statistics, surveys, data quality and data science. Entries link to their public source code.{% endif %}</p>
+
+<p class="profile-note">{% include independent-project.html lang=include.lang %}</p>
 
 <div class="app-case-list">
 {% for app in site.data.apps %}
@@ -23,12 +25,14 @@
       <div>
         <p class="eyebrow">{{ category }}</p>
         <h2>{{ app.name }}</h2>
-        <div class="app-case__tech">{% for tech in app.technologies %}<span>{{ tech }}</span>{% endfor %}</div>
+        {% if app.technologies %}
+          <div class="app-case__tech">{% for tech in app.technologies %}<span>{{ tech | escape }}</span>{% endfor %}</div>
+        {% endif %}
+        {% if app.output_languages %}
+          <p class="app-output">{% if is_fr %}Langages des scripts{% else %}Generated script languages{% endif %} · {{ app.output_languages | join: ', ' | escape }}</p>
+        {% endif %}
       </div>
-      <div>
-        {% if app.live_url %}<a class="button button--primary" href="{{ app.live_url }}" rel="noopener noreferrer" target="_blank">{% if is_fr %}Ouvrir l’application{% else %}Launch application{% endif %} <span aria-hidden="true">↗</span></a>{% endif %}
-        <a class="button" href="{{ app.repository }}" rel="noopener noreferrer" target="_blank">{% if is_fr %}Code sur GitHub{% else %}View on GitHub{% endif %} <span aria-hidden="true">↗</span></a>
-      </div>
+      {% include app-actions.html app=app lang=include.lang show_case=true %}
     </div>
     <div class="app-case__content{% if app.screenshot %} app-case__content--with-media{% endif %}">
       <div class="app-case__details">
@@ -47,7 +51,7 @@
       </div>
       {% if app.screenshot %}
       <figure class="app-case__screenshot">
-        <img src="{{ app.screenshot }}" loading="lazy" decoding="async" alt="{% if is_fr %}{{ app.screenshot_alt_fr }}{% else %}{{ app.screenshot_alt_en }}{% endif %}">
+        <img src="{{ app.screenshot | escape }}" width="{{ app.screenshot_width }}" height="{{ app.screenshot_height }}" loading="lazy" decoding="async" alt="{% if is_fr %}{{ app.screenshot_alt_fr }}{% else %}{{ app.screenshot_alt_en }}{% endif %}">
         <figcaption>{% if is_fr %}Capture d’écran de l’application{% else %}Actual application screenshot{% endif %}</figcaption>
       </figure>
       {% endif %}

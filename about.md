@@ -1,10 +1,11 @@
 ---
 layout: page
 eyebrow: "Profile"
-title: "About Dramane Bako"
+title: "About"
 description: "Professional biography, career profile and research interests of Dramane Bako — statistician, data scientist and researcher."
 permalink: /about/
 lang: en
+locale: en_GB
 is_profile_about: true
 translation_en: /about/
 translation_fr: /about-fr/
@@ -17,7 +18,7 @@ translation_fr: /about-fr/
     <h2>Bringing methodological rigour and practical innovation together</h2>
     <p>My professional work includes contributions to FAO agricultural statistics programmes, international methodological guidance, survey sampling and integrated agricultural surveys. I am interested in how national statistical offices and development partners can improve the quality, availability and practical use of statistical information.</p>
     <p>Alongside methodological work, I develop and study applications of data science, machine learning and AI that support survey operations, data quality assurance, analytical workflows and statistical dissemination.</p>
-    <p>This personal website brings together selected publications, professional projects, open-source tools and independent commentary. Views are personal and do not represent FAO or any other institution.</p>
+    <p>This personal website brings together selected publications, professional projects, statistical tools and independent commentary. Views are personal and do not represent FAO or any other institution.</p>
   </div>
   <aside class="profile-summary" aria-label="Profile at a glance">
     <h3>At a glance</h3>
@@ -34,10 +35,7 @@ translation_fr: /about-fr/
 </div>
 
 <h2>Education and continuing development</h2>
-<ul class="profile-list">
-  <li><strong>MBA, specialisation in Artificial Intelligence</strong> — Nexford University (completed).</li>
-  <li><strong>Post Graduate Program in Generative AI for Business Applications</strong> — The University of Texas at Austin, McCombs School of Business (completed).</li>
-</ul>
+{% include qualifications.html lang=page.lang %}
 <p>For selected technical work and published research, see the <a href="{{ '/publications/' | relative_url }}">publications</a> and <a href="{{ '/apps/' | relative_url }}">applications</a> pages. For a summary of professional contributions, see <a href="{{ '/experience/' | relative_url }}">experience</a>.</p>
 
 <section class="portfolio-contact-banner"><div><p class="eyebrow">Professional connections</p><h2>Explore the work behind the profile</h2><p>Research publications, statistical tools, programme experience and bilingual insights.</p></div><a class="button button--primary" href="{{ '/contact/' | relative_url }}">Contact &amp; profiles →</a></section>

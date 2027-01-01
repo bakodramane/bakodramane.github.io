@@ -1,0 +1,9 @@
+<ul class="profile-list">
+  {% for qualification in site.data.qualifications %}
+    {% assign wording = qualification[include.lang] %}
+    <li>
+      <strong{% if qualification.official_title %} lang="en"{% endif %}>{{ qualification.official_title | default: wording.name | escape }}</strong>
+      — <span lang="en">{{ qualification.school | escape }}</span> ({{ wording.status | escape }}).
+    </li>
+  {% endfor %}
+</ul>

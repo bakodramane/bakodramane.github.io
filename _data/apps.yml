@@ -14,6 +14,27 @@
   technologies: ["React","TypeScript","Python","FAOSTAT"]
   repository: "https://github.com/bakodramane/AgriWorld"
   live_url: "https://bakodramane.github.io/AgriWorld/"
+  featured_order: 3
+  case_en: /work/agriworld/
+  case_fr: /fr/realisations/agriworld/
+  licence: MIT
+  licence_url: https://github.com/bakodramane/AgriWorld/blob/HEAD/LICENSE
+  detail_en:
+    task: "Compare cereal production in France and Germany for the same year, then trace both observations to their source."
+    role: "I developed the atlas as an independent statistical dissemination project based on FAOSTAT."
+    design: "The atlas offers a common-year comparison by default and shows the observation’s unit, period and quality flag. Missing values stay missing, and a comparison using the latest available values warns when reference periods differ."
+    validation: "The project publishes its methodology and a data validation report. Review the indicator definition, the flags and any derived values before reusing a comparison. The atlas supports descriptive analysis."
+    walkthrough: "Choose the cereal production indicator, add France and Germany in the comparison view and choose 2024. Inspect the displayed values and export the comparison if you need to reuse it."
+    expected: "A comparison of two observations for the same indicator, unit and reference year, with source and quality information."
+    check: "Confirm both values refer to 2024 and the same unit. Check each observation’s flag and source. If an observation is missing, keep it missing rather than treating it as zero."
+  detail_fr:
+    task: "Comparer la production de céréales en France et en Allemagne pour la même année, puis remonter à la source des deux observations."
+    role: "J’ai développé cet atlas comme projet indépendant de diffusion statistique à partir de FAOSTAT."
+    design: "L’atlas compare les pays pour une même année par défaut et affiche l’unité, la période et l’indicateur de qualité de chaque observation. Les données manquantes restent manquantes. La comparaison des dernières valeurs disponibles signale les écarts de période."
+    validation: "Le projet publie sa méthodologie et un rapport de validation des données. Vérifier la définition de l’indicateur, les indicateurs de qualité et les valeurs dérivées avant de réutiliser une comparaison. L’atlas sert à l’analyse descriptive."
+    walkthrough: "Choisir l’indicateur de production de céréales, ajouter la France et l’Allemagne dans la vue comparative et sélectionner 2024. Examiner les valeurs affichées et exporter la comparaison si nécessaire."
+    expected: "Deux observations portant sur le même indicateur, dans la même unité et pour la même année de référence, accompagnées de leur source et des informations sur leur qualité."
+    check: "Vérifier que les deux valeurs portent sur 2024 et utilisent la même unité. Contrôler l’indicateur de qualité et la source de chaque observation. Conserver les données manquantes comme telles."
 - id: zero-hunger-explorer
   name: "Zero Hunger Explorer"
   collection: agriculture-maps
@@ -74,6 +95,27 @@
   value_fr: "Facilite la recherche de directives vérifiables et la consultation des textes d'origine."
   technologies: ["Vite", "Transformers.js", "MiniSearch BM25", "PWA"]
   repository: "https://github.com/bakodramane/WCA_2030_Explorer"
+  featured_order: 2
+  case_en: /work/wca-2030-explorer/
+  case_fr: /fr/realisations/wca-2030-explorer/
+  licence: MIT
+  licence_url: https://github.com/bakodramane/WCA_2030_Explorer/blob/HEAD/LICENSE
+  detail_en:
+    task: "Find the definition of an agricultural holding and check the wording against the census guidelines."
+    role: "I developed an independent browser tool to help census teams retrieve and verify passages from the WCA 2030 guidelines."
+    design: "The search combines curated answers with semantic and keyword retrieval. It shows verbatim text with section and page references and can abstain when the match is weak. After the initial load and caching, practitioners can consult the source offline."
+    validation: "The repository documents a retrieval evaluation and PDF-link checks. The index covers the WCA 2030 document, so answers still need to be checked in context and do not replace national instructions."
+    walkthrough: "Search for « What is an agricultural holding? » in the English source. Open the linked passage in the reference PDF."
+    expected: "A definition excerpt from The Agricultural Holding (definition), printed page 39, alongside a link to the matching PDF page."
+    check: "Match the wording and the printed page in the result to the PDF. For an unrelated question, check that the app can decline rather than supply a made-up answer."
+  detail_fr:
+    task: "Retrouver la définition d’une exploitation agricole et vérifier sa formulation dans les directives du recensement."
+    role: "J’ai développé un outil indépendant, utilisable dans le navigateur, pour aider les équipes à retrouver et vérifier des passages des directives WCA 2030."
+    design: "La recherche associe des réponses préparées à une recherche sémantique et par mots-clés. L’outil montre le texte original avec les références de section et de page et peut s’abstenir si la correspondance est faible. Après le premier chargement et la mise en cache, la source est consultable hors connexion."
+    validation: "Le dépôt décrit une évaluation du moteur de recherche et des contrôles des liens vers le PDF. L’index couvre les directives WCA 2030. Les passages doivent être relus dans leur contexte et ne remplacent pas les consignes nationales."
+    walkthrough: "Dans la source anglaise, chercher « What is an agricultural holding? » (qu’est-ce qu’une exploitation agricole ?). Ouvrir le passage dans le PDF de référence."
+    expected: "Un extrait de la définition dans la section The Agricultural Holding (definition), page imprimée 39, avec un lien vers la page correspondante du PDF."
+    check: "Vérifier dans le PDF les mots de l’extrait et le numéro imprimé. Pour une question sans rapport avec le document, vérifier que l’outil sait s’abstenir de répondre."
 - id: pipeline-ac-mr-tmr
   name: "AC Metadata Review & Tables of Main Results"
   category_en: "Agricultural census documentation"
@@ -89,6 +131,8 @@
 - id: data-cleaning
   name: "Data Cleaning Syntax App"
   screenshot: "https://raw.githubusercontent.com/bakodramane/DATA_CLEANING_SYNTAX_APP/main/docs/screenshots/syntax-preview.png"
+  screenshot_width: 584
+  screenshot_height: 696
   screenshot_alt_en: "Data Cleaning Syntax App interface showing a generated syntax preview"
   screenshot_alt_fr: "Interface de Data Cleaning Syntax App présentant un aperçu de la syntaxe générée"
   category_en: "Survey data quality"
@@ -99,7 +143,8 @@
   solution_fr: "Une application principalement hors connexion qui exploite les dictionnaires de données pour préparer des syntaxes vérifiables dans SPSS, Stata, R et Python."
   value_en: "Encourages documented, reproducible cleaning workflows and human review."
   value_fr: "Favorise des processus de nettoyage documentés, reproductibles et contrôlés."
-  technologies: ["TypeScript", "SPSS", "Stata", "R", "Python"]
+  technologies: ["TypeScript"]
+  output_languages: ["SPSS", "Stata", "R", "Python"]
   repository: "https://github.com/bakodramane/DATA_CLEANING_SYNTAX_APP"
 - id: sae
   name: "SAE Syntax Generator"
@@ -111,8 +156,31 @@
   solution_fr: "Une application web utilisable hors connexion qui prépare des scripts R et Stata commentés pour diverses méthodes d'estimation sur petits domaines."
   value_en: "Makes statistical methods easier to explore, adapt and validate without concealing assumptions."
   value_fr: "Facilite l'exploration, l'adaptation et la validation des méthodes tout en rendant visibles les hypothèses."
-  technologies: ["TypeScript", "PWA", "R", "Stata"]
+  technologies: ["TypeScript", "PWA"]
+  output_languages: ["R", "Stata"]
   repository: "https://github.com/bakodramane/SAE_Syntax_Generator"
+  featured_order: 1
+  case_en: /work/sae-syntax-generator/
+  case_fr: /fr/realisations/sae-syntax-generator/
+  licence: GPL-3.0
+  walkthrough_source: https://github.com/bakodramane/SAE_Syntax_Generator/blob/HEAD/e2e/fixtures/test-codebook.csv
+  licence_url: https://github.com/bakodramane/SAE_Syntax_Generator/blob/HEAD/LICENSE
+  detail_en:
+    task: "Prepare a script for estimating a district-level indicator when direct survey estimates are imprecise."
+    role: "I developed a tool that turns a description of a survey and its auxiliary data into annotated statistical syntax."
+    design: "The browser-based recommender separates the choice of a statistical method from code generation. It exposes the recommended method and generates R or Stata syntax so an analyst can inspect and adapt the model."
+    validation: "The repository documents tests for the method catalogue and the recommender. A suggested method still needs review for the survey design, the area-level sampling variances and the availability of compatible software."
+    walkthrough: "Load the example codebook. Assign income as the target, district as the area identifier, edu_rate and urban_pct as auxiliaries, survey_weight as the weight, dir_est as the direct estimate and dir_var as its sampling variance. Select area-level direct estimates and population-level auxiliaries, then choose the standard Fay–Herriot EBLUP method and preview its R script."
+    expected: "Look for an area-level Fay–Herriot recommendation and commented code using the mapped district identifier, estimates, variances and covariate."
+    check: "Read the generated script before using it. Check that the input labelled as the sampling variance is a variance, not a standard error, and that each area occurs once. Check any fitted model and its uncertainty against direct estimates."
+  detail_fr:
+    task: "Préparer un script pour estimer un indicateur par district lorsque les estimations directes de l’enquête sont peu précises."
+    role: "J’ai développé un outil qui transforme la description d’une enquête et de ses données auxiliaires en syntaxe statistique commentée."
+    design: "Le moteur de recommandation fonctionne dans le navigateur et sépare le choix de la méthode statistique de la génération du code. Il indique la méthode proposée et fournit une syntaxe R ou Stata que l’analyste peut examiner et adapter."
+    validation: "Le dépôt décrit les tests du catalogue de méthodes et du moteur de recommandation. Il reste à vérifier que la méthode convient au plan de sondage, aux variances d’échantillonnage par domaine et aux logiciels disponibles."
+    walkthrough: "Charger le dictionnaire de données d’exemple. Affecter à income le rôle de variable d’intérêt, à district celui d’identifiant du domaine, à edu_rate et urban_pct celui de variables auxiliaires, à survey_weight celui de poids de sondage, à dir_est celui d’estimation directe et à dir_var celui de variance d’échantillonnage. Sélectionner les estimations directes par domaine et les variables auxiliaires de population, puis choisir le modèle EBLUP de Fay–Herriot et afficher le script R."
+    expected: "Chercher une recommandation du modèle de Fay–Herriot au niveau des domaines et un code commenté reliant les identifiants aux estimations, aux variances et à la covariable."
+    check: "Lire le script généré avant de l’utiliser. Vérifier que la colonne de variance contient bien une variance et que chaque domaine apparaît une seule fois. Comparer les résultats et leur incertitude aux estimations directes."
 - id: pima
   name: "PIMA Diabetes Prediction"
   category_en: "Machine learning portfolio"

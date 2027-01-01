@@ -5,6 +5,7 @@ title: "AI Blog & Insights"
 description: "Discover Dramane Bako's independent bilingual AI for Official Statistics blog."
 permalink: /insights/
 lang: en
+locale: en_GB
 translation_en: /insights/
 translation_fr: /insights-fr/
 ---

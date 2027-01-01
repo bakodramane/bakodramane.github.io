@@ -1,0 +1,19 @@
+{% if include.lang == 'fr' %}
+  <p class="page-lede">Pour me contacter, choisissez le profil adapté à votre demande.</p>
+{% else %}
+  <p class="page-lede">Choose a professional profile to get in touch about your enquiry.</p>
+{% endif %}
+<div class="portfolio-grid portfolio-grid--two">
+  {% if include.lang == 'fr' %}
+    <article class="portfolio-tile"><h2>Demandes professionnelles</h2><p>Présentez votre organisation et le contexte de votre demande.</p><a class="text-action" href="https://www.linkedin.com/in/bakodramane/" rel="me">Me contacter sur LinkedIn pour une demande professionnelle</a></article>
+    <article class="portfolio-tile"><h2>Collaboration de recherche</h2><p>Indiquez le sujet, les données disponibles et le type de collaboration envisagé.</p><a class="text-action" href="https://www.researchgate.net/profile/Dramane-Bako" rel="me">Échanger sur ResearchGate</a></article>
+    <article class="portfolio-tile"><h2>Invitations à intervenir</h2><p>Précisez le sujet, le public, la date et le format de l’événement.</p><a class="text-action" href="https://www.linkedin.com/in/bakodramane/" rel="me">Envoyer une invitation sur LinkedIn</a></article>
+    <article class="portfolio-tile"><h2>Questions méthodologiques</h2><p>Décrivez la question statistique, les données et le résultat recherché.</p><a class="text-action" href="https://www.linkedin.com/in/bakodramane/" rel="me">Poser une question méthodologique sur LinkedIn</a></article>
+  {% else %}
+    <article class="portfolio-tile"><h2>Professional enquiries</h2><p>Introduce your organisation and explain the context of your enquiry.</p><a class="text-action" href="https://www.linkedin.com/in/bakodramane/" rel="me">Contact me on LinkedIn about professional work</a></article>
+    <article class="portfolio-tile"><h2>Research collaboration</h2><p>Share the research topic, the data available and how you would like to collaborate.</p><a class="text-action" href="https://www.researchgate.net/profile/Dramane-Bako" rel="me">Connect on ResearchGate</a></article>
+    <article class="portfolio-tile"><h2>Speaking invitations</h2><p>Include the topic, audience, proposed date and event format.</p><a class="text-action" href="https://www.linkedin.com/in/bakodramane/" rel="me">Send a speaking invitation on LinkedIn</a></article>
+    <article class="portfolio-tile"><h2>Methodological advice</h2><p>Describe the statistical question, available data and intended output.</p><a class="text-action" href="https://www.linkedin.com/in/bakodramane/" rel="me">Ask a methodological question on LinkedIn</a></article>
+  {% endif %}
+</div>
+<p class="profile-note">{% if include.lang == 'fr' %}Ce site est personnel. Les opinions exprimées ne représentent aucune institution.{% else %}This is a personal website. Views expressed here do not represent any institution.{% endif %}</p>

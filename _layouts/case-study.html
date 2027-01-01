@@ -1,0 +1,52 @@
+---
+layout: page
+---
+{% assign app = site.data.apps | where: 'id', page.app_id | first %}
+{% assign detail_key = 'detail_' | append: page.lang %}
+{% assign detail = app[detail_key] %}
+{% assign is_fr = false %}
+{% if page.lang == 'fr' %}
+  {% assign is_fr = true %}
+  {% assign apps_url = '/apps-fr/' %}
+  {% assign projects_url = '/projects-fr/' %}
+{% else %}
+  {% assign apps_url = '/apps/' %}
+  {% assign projects_url = '/projects/' %}
+{% endif %}
+<p class="page-lede">{{ detail.task | escape }}</p>
+<nav class="subnav" aria-label="{% if is_fr %}Projets et applications{% else %}Projects and applications{% endif %}">
+  <a href="{{ projects_url | relative_url }}">{% if is_fr %}Programmes et projets{% else %}Programmes &amp; projects{% endif %}</a>
+  <a class="is-active" href="{{ apps_url | append: '#' | append: app.id | relative_url }}">{% if is_fr %}Voir dans le catalogue{% else %}View in the catalogue{% endif %}</a>
+</nav>
+{% include app-actions.html app=app lang=page.lang %}
+<p class="profile-note">{% include independent-project.html lang=page.lang %}</p>
+<section class="experience-block">
+  <h2>{% if is_fr %}Problème et contribution{% else %}Problem and contribution{% endif %}</h2>
+  {% assign challenge_key = 'challenge_' | append: page.lang %}
+  <p>{{ app[challenge_key] | escape }}</p>
+  <p>{{ detail.role | escape }}</p>
+</section>
+<section class="experience-block">
+  <h2>{% if is_fr %}Choix de conception{% else %}Design decisions{% endif %}</h2>
+  <p>{{ detail.design | escape }}</p>
+  {% if app.licence %}
+    <p>{% if is_fr %}Licence du logiciel{% else %}Software licence{% endif %} · <a href="{{ app.licence_url | escape }}">{{ app.licence | escape }}</a></p>
+  {% endif %}
+</section>
+<section class="experience-block">
+  <h2>{% if is_fr %}Validation et limites{% else %}Validation and limitations{% endif %}</h2>
+  <p>{{ detail.validation | escape }}</p>
+</section>
+<section class="experience-block">
+  <h2>{% if is_fr %}Exemple à reproduire{% else %}Walkthrough to try{% endif %}</h2>
+  <ol>
+    <li>
+      {% if app.walkthrough_source %}
+        <a href="{{ app.walkthrough_source | escape }}">{% if is_fr %}Ouvrir le dictionnaire de données d’exemple (CSV){% else %}Open the example codebook (CSV){% endif %}</a>.
+      {% endif %}
+      {{ detail.walkthrough | escape }}
+    </li>
+    <li><strong>{% if is_fr %}Résultat attendu{% else %}Expected output{% endif %}</strong> · {{ detail.expected | escape }}</li>
+    <li><strong>{% if is_fr %}Vérification{% else %}Check{% endif %}</strong> · {{ detail.check | escape }}</li>
+  </ol>
+</section>
