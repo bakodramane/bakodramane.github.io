@@ -39,7 +39,7 @@ CI builds with the production origin and runs the site, migration and bilingual 
 
 - `_includes/featured-publications.html` — featured research on both home pages and the publications pages; edit the ordered list in `_data/featured_publications.yml` to change the selection.
 - `_includes/publication-citation.html` — renders a citation and highlights the author's name.
-- `_includes/blog-latest.html` — up to three distinct articles in the current language, read from the Atom feed. The static invitation is always available.
+- `_includes/blog-latest.html` — up to three distinct articles in the current language, rendered from `_data/blog_feed.json` when available. `scripts/update_blog_feed.py` refreshes this cache from Atom, and the scheduled workflow commits changes only on the default branch. The browser tries the feed when there is no cache for its language. The blog invitation is always available. After a changed cache is pushed, the workflow requests a build through the branch-based GitHub Pages API. If the repository blocks the request, the next normal Pages build picks up the cache.
 
 ## Content maintenance
 

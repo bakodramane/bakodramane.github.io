@@ -1,12 +1,23 @@
 {% assign featured_apps = site.data.apps | where_exp: 'app', 'app.featured_order' | sort: 'featured_order' %}
 {% assign detail_key = 'detail_' | append: include.lang %}
+{% assign alt_key = 'thumbnail_alt_' | append: include.lang %}
 {% assign category_key = 'category_' | append: include.lang %}
 <div class="portfolio-grid portfolio-grid--three featured-work">
   {% for app in featured_apps %}
     <article class="portfolio-tile" data-featured-app="{{ app.id }}">
+      {% if app.thumbnail %}
+        <img class="featured-preview" src="{{ app.thumbnail | relative_url }}" width="960" height="540" loading="lazy" decoding="async" alt="{{ app[alt_key] | escape }}">
+      {% endif %}
       <p class="tile-kicker">{{ app[category_key] | escape }}</p>
       <h3>{{ app.name | escape }}</h3>
       <p>{{ app[detail_key].task | escape }}</p>
+      {% if app.featured_tech %}
+        <ul class="tech-badges">
+          {% for tech in app.featured_tech %}
+            <li>{% if tech == 'R / Stata syntax' and include.lang == 'fr' %}Scripts R / Stata{% else %}{{ tech | escape }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
       {% include app-actions.html app=app lang=include.lang show_case=true %}
     </article>
   {% endfor %}

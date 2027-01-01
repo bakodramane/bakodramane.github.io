@@ -2,7 +2,6 @@
 {% assign is_fr = false %}
 {% if lang == 'fr' %}
   {% assign is_fr = true %}
-  {% assign about = '/about-fr/' %}
   {% assign career = '/experience-fr/' %}
   {% assign research = '/publications-fr/' %}
   {% assign contact = '/contact-fr/' %}
@@ -11,7 +10,6 @@
   {% assign programme = '/projects-fr/#wca-2030-fr' %}
   {% assign atlases = '/projects-fr/#agriculture-maps' %}
 {% else %}
-  {% assign about = '/about/' %}
   {% assign career = '/experience/' %}
   {% assign research = '/publications/' %}
   {% assign contact = '/contact/' %}
@@ -24,26 +22,27 @@
   <div class="portfolio-hero__copy">
     <p class="eyebrow">{% if is_fr %}Statisticien · Data scientist · Spécialiste des méthodes d’enquête{% else %}Statistician · Data scientist · Survey methodologist{% endif %}</p>
     <h1 id="home-title">Dramane Bako</h1>
-    <p class="portfolio-hero__lead">{% if is_fr %}J’aide les équipes statistiques à concevoir des enquêtes et à interpréter les données agricoles. Je développe des outils qui facilitent la reproduction des analyses et je publie des articles sur l’utilisation responsable de l’IA en statistique officielle.{% else %}I help statistical teams design surveys and make sense of agricultural data. I build tools that make analysis easier to reproduce and write about how to use AI responsibly in official statistics.{% endif %}</p>
+    <p class="portfolio-hero__lead">{% if is_fr %}Je conçois des méthodes d’enquête et des outils reproductibles pour la statistique agricole et officielle. Je travaille aussi sur l’évaluation et la validation humaine des usages de l’IA.{% else %}I design survey methods and reproducible tools for agricultural and official statistics. I also work on evaluation and human validation for responsible AI.{% endif %}</p>
     <div class="portfolio-actions">
       <a class="button button--primary" href="#featured-work">{% if is_fr %}Découvrir mes réalisations{% else %}Explore my work{% endif %}</a>
-      <a class="button" href="{{ career | relative_url }}">{% if is_fr %}Parcours professionnel{% else %}Career summary{% endif %}</a>
+      {% include cv-download.html button=true %}
     </div>
-    <ul class="home-shortcuts">
-      <li><a href="{{ about | relative_url }}">{% if is_fr %}Mon profil{% else %}About me{% endif %}</a></li>
-      <li><a href="{{ research | relative_url }}">Publications</a></li>
-      <li><a href="{{ contact | relative_url }}">Contact</a></li>
-      <li>{% include cv-download.html %}</li>
-    </ul>
   </div>
   {% include profile-photo.html %}
 </section>
 
-{% assign mba = site.data.qualifications | where: 'id', 'nexford-mba' | first %}
 <ul class="home-facts">
-  <li><a href="{{ programme | relative_url }}">{% if is_fr %}Programme mondial du recensement de l’agriculture{% else %}World Programme for the Census of Agriculture{% endif %}</a></li>
-  <li><a href="{{ career | relative_url }}#education">{{ mba[lang].short | escape }}</a></li>
-  <li><a href="{{ research | relative_url }}#survey-methodology">{% if is_fr %}Estimation des populations agricoles à partir d’une base aréolaire{% else %}Agricultural population estimates using an area frame{% endif %}</a></li>
+  {% if is_fr %}
+    <li><a href="{{ programme | relative_url }}"><strong>Plus de 15 ans d’expérience</strong></a><span>Statistique officielle et agricole, notamment à la FAO, avec WCA 2030 et 50x2030.</span></li>
+    <li><a href="{{ research | relative_url }}"><strong>Recherche évaluée par les pairs</strong></a><span>Articles scientifiques, documents de travail de la FAO et directives méthodologiques.</span></li>
+    <li><a href="{{ apps | relative_url }}"><strong>Outils statistiques ouverts</strong></a><span>Atlas de données, consultation hors connexion et génération de scripts reproductibles.</span></li>
+    <li><a href="{{ career | relative_url }}#education"><strong>Formation en IA et science des données</strong></a><span>MSc à Liverpool en cours, MBA à Nexford et programme en IA générative à UT Austin achevés.</span></li>
+  {% else %}
+    <li><a href="{{ programme | relative_url }}"><strong>15+ years of experience</strong></a><span>Official and agricultural statistics, including FAO, WCA 2030 and 50x2030.</span></li>
+    <li><a href="{{ research | relative_url }}"><strong>Peer-reviewed research</strong></a><span>Journal articles, FAO working papers and methodological guidelines.</span></li>
+    <li><a href="{{ apps | relative_url }}"><strong>Open-source statistical tools</strong></a><span>Data atlases, offline guidance and reproducible script generation.</span></li>
+    <li><a href="{{ career | relative_url }}#education"><strong>AI and data science training</strong></a><span>Liverpool MSc in progress, with a completed Nexford MBA and UT Austin generative AI programme.</span></li>
+  {% endif %}
 </ul>
 
 <section class="portfolio-section" id="featured-work" aria-labelledby="work-title">
@@ -84,7 +83,7 @@
 <section class="portfolio-contact-banner">
   <div>
     <h2>{% if is_fr %}Échanges et collaborations{% else %}Contact and collaboration{% endif %}</h2>
-    <p>{% if is_fr %}Pour une question de méthode, une collaboration de recherche ou une invitation à intervenir.{% else %}For a methodological question, a research collaboration or a speaking invitation.{% endif %}</p>
+    <p>{% if is_fr %}Pour une opportunité professionnelle, une collaboration en statistique ou en IA, un échange méthodologique ou une invitation à intervenir.{% else %}For a career opportunity, a statistics or AI collaboration, a methodological question or a speaking invitation.{% endif %}</p>
   </div>
   <a class="button button--primary" href="{{ contact | relative_url }}">{% if is_fr %}Me contacter{% else %}Get in touch{% endif %} <span aria-hidden="true">→</span></a>
 </section>

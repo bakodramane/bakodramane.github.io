@@ -1,0 +1,32 @@
+name: Refresh portfolio blog cards
+
+on:
+  schedule:
+    - cron: '25 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: portfolio-blog-cache
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_blog_feed.py
+      - name: Commit an updated cache and request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- _data/blog_feed.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh portfolio blog cards'
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

@@ -1,3 +1,19 @@
+- id: agrinexus
+  name: AgriNexus
+  collection: agriculture-maps
+  category_en: Integrated FAOSTAT analytics
+  category_fr: Analyse intégrée des données FAOSTAT
+  summary_en: Explore agriculture, food security, trade and environmental indicators in one FAOSTAT atlas.
+  summary_fr: Explorer les indicateurs agricoles, alimentaires, commerciaux et environnementaux dans un même atlas FAOSTAT.
+  challenge_en: Comparing food and agriculture indicators across FAOSTAT domains requires attention to definitions, units and sources.
+  challenge_fr: La comparaison des indicateurs de l’alimentation et de l’agriculture entre domaines FAOSTAT exige de tenir compte des définitions, des unités et des sources.
+  solution_en: An independent atlas combining interactive maps, indicator tables and reproducible analysis tools built around FAOSTAT data.
+  solution_fr: Un atlas indépendant qui associe cartes interactives, tableaux d’indicateurs et outils d’analyse reproductible à partir des données FAOSTAT.
+  value_en: Use one entry point to explore related indicators and trace results to their sources and reference periods.
+  value_fr: Explorer des indicateurs complémentaires à partir d’un point d’entrée unique et retrouver leurs sources et périodes de référence.
+  technologies: ["TypeScript", "Python", "FAOSTAT"]
+  repository: "https://github.com/bakodramane/AgriNexus_FAOSTAT"
+  live_url: "https://bakodramane.github.io/AgriNexus_FAOSTAT/"
 - id: agriworld
   name: "AgriWorld"
   collection: agriculture-maps
@@ -35,6 +51,12 @@
     walkthrough: "Choisir l’indicateur de production de céréales, ajouter la France et l’Allemagne dans la vue comparative et sélectionner 2024. Examiner les valeurs affichées et exporter la comparaison si nécessaire."
     expected: "Deux observations portant sur le même indicateur, dans la même unité et pour la même année de référence, accompagnées de leur source et des informations sur leur qualité."
     check: "Vérifier que les deux valeurs portent sur 2024 et utilisent la même unité. Contrôler l’indicateur de qualité et la source de chaque observation. Conserver les données manquantes comme telles."
+  thumbnail: "/assets/img/projects/agriworld.webp"
+  thumbnail_alt_en: "Choropleth map and indicator selector in AgriWorld."
+  thumbnail_alt_fr: "Carte choroplèthe et panneau de sélection d’indicateurs dans AgriWorld."
+  architecture_en: "React and TypeScript power the MapLibre interface. Python scripts build and validate the FAOSTAT data used for comparisons."
+  architecture_fr: "React et TypeScript pilotent l’interface MapLibre. Des scripts Python préparent et valident les données FAOSTAT utilisées pour les comparaisons."
+  featured_tech: ["React", "TypeScript", "Python", "MapLibre GL JS"]
 - id: zero-hunger-explorer
   name: "Zero Hunger Explorer"
   collection: agriculture-maps
@@ -51,38 +73,6 @@
   technologies: ["React","TypeScript","Python","MapLibre GL JS"]
   repository: "https://github.com/bakodramane/Zero-Hunger-Explorer"
   live_url: "https://bakodramane.github.io/Zero-Hunger-Explorer/"
-- id: food-trade-navigator
-  name: "Food Trade Navigator"
-  collection: agriculture-maps
-  category_en: "Agricultural trade"
-  category_fr: "Commerce agricole"
-  challenge_en: "Bilateral agricultural trade data can be complex to interpret across commodities, partners and years."
-  challenge_fr: "Les données bilatérales du commerce agricole peuvent être difficiles à interpréter selon les produits, partenaires et années."
-  solution_en: "An interactive FAOSTAT trade explorer for bilateral flows, national totals, supplier concentration, historical change and provenance exports."
-  solution_fr: "Un explorateur interactif du commerce FAOSTAT : flux bilatéraux, totaux nationaux, concentration des fournisseurs, évolutions historiques et export des métadonnées."
-  value_en: "Supports descriptive trade analysis and transparent reuse; illustrative scenarios are not forecasts."
-  value_fr: "Facilite l’analyse descriptive et la réutilisation transparente ; les scénarios illustratifs ne sont pas des prévisions."
-  summary_en: "Explore agricultural trade flows, supplier concentration and historical trends."
-  summary_fr: "Explorer les flux commerciaux agricoles, la concentration des fournisseurs et les tendances historiques."
-  technologies: ["TypeScript","Python","FAOSTAT","Streamlit"]
-  repository: "https://github.com/bakodramane/Food-Trade-Navigator"
-  live_url: "https://bakodramane.github.io/Food-Trade-Navigator/"
-- id: agriclimate-explorer
-  name: "AgriClimate Explorer"
-  collection: agriculture-maps
-  category_en: "Agriculture, climate and resources"
-  category_fr: "Agriculture, climat et ressources"
-  challenge_en: "Agricultural and environmental indicators require careful comparison of units, periods and definitions."
-  challenge_fr: "La comparaison des indicateurs agricoles et environnementaux exige de tenir compte des unités, périodes et définitions."
-  solution_en: "A map-first atlas of crop production, land use, temperature change, water and emissions, with comparative views and documented experimental modules."
-  solution_fr: "Un atlas cartographique de la production végétale, de l’utilisation des terres, des variations de température, de l’eau et des émissions, avec vues comparatives et modules expérimentaux documentés."
-  value_en: "Supports descriptive analysis of agriculture and the environment; associations do not demonstrate causality."
-  value_fr: "Facilite l’analyse descriptive de l’agriculture et de l’environnement ; les associations ne démontrent pas de causalité."
-  summary_en: "Compare agriculture, land, water, climate and emissions indicators."
-  summary_fr: "Comparer les indicateurs agricoles, fonciers, hydriques, climatiques et d’émissions."
-  technologies: ["React","TypeScript","Python","FAOSTAT"]
-  repository: "https://github.com/bakodramane/AgriClimate-Explorer"
-  live_url: "https://bakodramane.github.io/AgriClimate-Explorer/"
 - id: wca-2030-explorer
   name: "WCA 2030 Explorer"
   category_en: "Agricultural census methodology"
@@ -116,36 +106,13 @@
     walkthrough: "Dans la source anglaise, chercher « What is an agricultural holding? » (qu’est-ce qu’une exploitation agricole ?). Ouvrir le passage dans le PDF de référence."
     expected: "Un extrait de la définition dans la section The Agricultural Holding (definition), page imprimée 39, avec un lien vers la page correspondante du PDF."
     check: "Vérifier dans le PDF les mots de l’extrait et le numéro imprimé. Pour une question sans rapport avec le document, vérifier que l’outil sait s’abstenir de répondre."
-- id: pipeline-ac-mr-tmr
-  name: "AC Metadata Review & Tables of Main Results"
-  category_en: "Agricultural census documentation"
-  category_fr: "Documentation des recensements agricoles"
-  challenge_en: "Reviewing census metadata and extracting results from national documentation is time-intensive."
-  challenge_fr: "La revue des métadonnées et l'extraction des résultats issus des documents nationaux mobilisent beaucoup de temps."
-  solution_en: "A desktop tool that supports structured metadata review and tables of main results from agricultural census documents using LLM APIs."
-  solution_fr: "Un outil de bureau utilisant des API de modèles de langage pour structurer la revue de métadonnées et les tableaux des principaux résultats de recensement."
-  value_en: "Supports reviewable, standardised documentation; generated material requires expert validation."
-  value_fr: "Contribue à une documentation structurée et vérifiable ; les résultats générés doivent être validés par des experts."
-  technologies: ["TypeScript", "LLM APIs", "Metadata"]
-  repository: "https://github.com/bakodramane/PIPELINE_AC_MR_TMR"
-- id: data-cleaning
-  name: "Data Cleaning Syntax App"
-  screenshot: "https://raw.githubusercontent.com/bakodramane/DATA_CLEANING_SYNTAX_APP/main/docs/screenshots/syntax-preview.png"
-  screenshot_width: 584
-  screenshot_height: 696
-  screenshot_alt_en: "Data Cleaning Syntax App interface showing a generated syntax preview"
-  screenshot_alt_fr: "Interface de Data Cleaning Syntax App présentant un aperçu de la syntaxe générée"
-  category_en: "Survey data quality"
-  category_fr: "Qualité des données d'enquête"
-  challenge_en: "Producing consistent validation, cleaning and imputation code across statistical packages is demanding."
-  challenge_fr: "La création de syntaxes cohérentes de contrôle, de nettoyage et d'imputation dans plusieurs logiciels est exigeante."
-  solution_en: "An offline-first application that uses data dictionaries and metadata to prepare auditable syntax for SPSS, Stata, R and Python."
-  solution_fr: "Une application principalement hors connexion qui exploite les dictionnaires de données pour préparer des syntaxes vérifiables dans SPSS, Stata, R et Python."
-  value_en: "Encourages documented, reproducible cleaning workflows and human review."
-  value_fr: "Favorise des processus de nettoyage documentés, reproductibles et contrôlés."
-  technologies: ["TypeScript"]
-  output_languages: ["SPSS", "Stata", "R", "Python"]
-  repository: "https://github.com/bakodramane/DATA_CLEANING_SYNTAX_APP"
+  thumbnail: "/assets/img/projects/wca-2030-explorer.webp"
+  thumbnail_alt_en: "Search interface for the WCA 2030 guidelines."
+  thumbnail_alt_fr: "Interface de recherche dans les directives WCA 2030."
+  architecture_en: "Vite builds the PWA. Transformers.js supplies browser-side embeddings, while MiniSearch provides keyword retrieval. A service worker caches the app and source assets for offline use."
+  architecture_fr: "Vite construit la PWA. Transformers.js calcule les plongements dans le navigateur et MiniSearch assure la recherche par mots-clés. Un service worker met en cache l’application et ses sources."
+  live_url: "https://bakodramane.github.io/WCA_2030_Explorer/"
+  featured_tech: ["Vite", "Transformers.js", "MiniSearch", "PWA"]
 - id: sae
   name: "SAE Syntax Generator"
   category_en: "Small area estimation"
@@ -181,15 +148,75 @@
     walkthrough: "Charger le dictionnaire de données d’exemple. Affecter à income le rôle de variable d’intérêt, à district celui d’identifiant du domaine, à edu_rate et urban_pct celui de variables auxiliaires, à survey_weight celui de poids de sondage, à dir_est celui d’estimation directe et à dir_var celui de variance d’échantillonnage. Sélectionner les estimations directes par domaine et les variables auxiliaires de population, puis choisir le modèle EBLUP de Fay–Herriot et afficher le script R."
     expected: "Chercher une recommandation du modèle de Fay–Herriot au niveau des domaines et un code commenté reliant les identifiants aux estimations, aux variances et à la covariable."
     check: "Lire le script généré avant de l’utiliser. Vérifier que la colonne de variance contient bien une variance et que chaque domaine apparaît une seule fois. Comparer les résultats et leur incertitude aux estimations directes."
-- id: pima
-  name: "PIMA Diabetes Prediction"
-  category_en: "Machine learning portfolio"
-  category_fr: "Portfolio d'apprentissage automatique"
-  challenge_en: "Demonstrating an end-to-end predictive modelling workflow on a standard educational dataset."
-  challenge_fr: "Illustrer un processus complet de modélisation prédictive à partir d'un jeu de données pédagogique."
-  solution_en: "A machine learning portfolio example using the PIMA Indians Diabetes dataset, from exploratory analysis through model evaluation."
-  solution_fr: "Un exemple de projet d'apprentissage automatique utilisant le jeu PIMA Indians Diabetes, de l'exploration à l'évaluation du modèle."
-  value_en: "Shows model development and evaluation techniques; not a clinical diagnostic product."
-  value_fr: "Illustre la conception et l'évaluation de modèles ; il ne s'agit pas d'un outil de diagnostic médical."
-  technologies: ["Python", "Machine learning", "Model evaluation"]
-  repository: "https://github.com/bakodramane/PIMA_Diabetes_Prediction"
+  thumbnail: "/assets/img/projects/sae.webp"
+  thumbnail_alt_en: "SAE wizard showing the codebook input options."
+  thumbnail_alt_fr: "Assistant SAE : choix du mode de saisie du dictionnaire de données."
+  architecture_en: "A React and TypeScript wizard runs in the browser, passes data roles to the recommender and produces annotated R or Stata syntax. The installed PWA can work offline."
+  architecture_fr: "Un assistant React et TypeScript transmet les rôles des variables au moteur de recommandation et produit des scripts R ou Stata commentés. La PWA installée fonctionne hors connexion."
+  live_url: "https://bakodramane.github.io/SAE_Syntax_Generator/"
+  featured_tech: ["TypeScript", "React", "R / Stata syntax", "PWA"]
+- id: sae-implementor
+  name: SAE Implementor
+  category_en: Small area estimation
+  category_fr: Estimation sur petits domaines
+  challenge_en: Survey teams need local estimates and diagnostics when direct estimates are imprecise.
+  challenge_fr: Les équipes d’enquête ont besoin d’estimations locales et de diagnostics lorsque les estimations directes sont imprécises.
+  solution_en: A bilingual R/Shiny app for fitting area-level Fay–Herriot models from direct estimates, sampling variances and auxiliary data.
+  solution_fr: Une application R/Shiny bilingue pour ajuster des modèles de Fay–Herriot au niveau des domaines à partir d’estimations directes, de variances d’échantillonnage et de données auxiliaires.
+  value_en: Supports offline analysis and training with example data, variable selection and model diagnostics. Results require statistical review.
+  value_fr: Facilite l’analyse et la formation hors connexion grâce à des données d’exemple, à la sélection des variables et aux diagnostics. Les résultats nécessitent une validation statistique.
+  technologies: ["R", "Shiny", "emdi"]
+  repository: "https://github.com/bakodramane/SAE_Implementor"
+- id: data-cleaning
+  name: "Data Cleaning Syntax App"
+  screenshot: "https://raw.githubusercontent.com/bakodramane/DATA_CLEANING_SYNTAX_APP/main/docs/screenshots/syntax-preview.png"
+  screenshot_width: 584
+  screenshot_height: 696
+  screenshot_alt_en: "Data Cleaning Syntax App interface showing a generated syntax preview"
+  screenshot_alt_fr: "Interface de Data Cleaning Syntax App présentant un aperçu de la syntaxe générée"
+  category_en: "Survey data quality"
+  category_fr: "Qualité des données d'enquête"
+  challenge_en: "Producing consistent validation, cleaning and imputation code across statistical packages is demanding."
+  challenge_fr: "La création de syntaxes cohérentes de contrôle, de nettoyage et d'imputation dans plusieurs logiciels est exigeante."
+  solution_en: "An offline-first application that uses data dictionaries and metadata to prepare auditable syntax for SPSS, Stata, R and Python."
+  solution_fr: "Une application principalement hors connexion qui exploite les dictionnaires de données pour préparer des syntaxes vérifiables dans SPSS, Stata, R et Python."
+  value_en: "Encourages documented, reproducible cleaning workflows and human review."
+  value_fr: "Favorise des processus de nettoyage documentés, reproductibles et contrôlés."
+  technologies: ["TypeScript"]
+  output_languages: ["SPSS", "Stata", "R", "Python"]
+  repository: "https://github.com/bakodramane/DATA_CLEANING_SYNTAX_APP"
+  live_url: "https://bakodramane.github.io/DATA_CLEANING_SYNTAX_APP/"
+- id: pipeline-ac-mr-tmr
+  name: "AC Metadata Review & Tables of Main Results"
+  category_en: "Agricultural census documentation"
+  category_fr: "Documentation des recensements agricoles"
+  challenge_en: "Reviewing census metadata and extracting results from national documentation is time-intensive."
+  challenge_fr: "La revue des métadonnées et l'extraction des résultats issus des documents nationaux mobilisent beaucoup de temps."
+  solution_en: "A desktop tool that supports structured metadata review and tables of main results from agricultural census documents using LLM APIs."
+  solution_fr: "Un outil de bureau utilisant des API de modèles de langage pour structurer la revue de métadonnées et les tableaux des principaux résultats de recensement."
+  value_en: "Supports reviewable, standardised documentation; generated material requires expert validation."
+  value_fr: "Contribue à une documentation structurée et vérifiable ; les résultats générés doivent être validés par des experts."
+  technologies: ["TypeScript", "LLM APIs", "Metadata"]
+  repository: "https://github.com/bakodramane/PIPELINE_AC_MR_TMR"
+- id: stat-data-converter
+  name: Stat Data Converter
+  category_en: Data conversion utility
+  category_fr: Utilitaire de conversion de données
+  challenge_en: Statistical files often need to move between packages and spreadsheet formats.
+  challenge_fr: Les fichiers statistiques doivent souvent passer d’un logiciel ou d’un format de tableur à un autre.
+  solution_en: A local conversion and validation toolkit for CSV, Excel, SPSS, Stata and R formats.
+  solution_fr: Un outil local de conversion et de validation pour les formats CSV, Excel, SPSS, Stata et R.
+  value_en: Helps users check converted data before reusing them in another tool. No public download is listed.
+  value_fr: Aide à vérifier les données converties avant leur réutilisation dans un autre outil. Aucun téléchargement public n’est proposé.
+- id: laptopcare
+  name: LaptopCare
+  category_en: Windows desktop utility
+  category_fr: Utilitaire Windows
+  challenge_en: Laptop users need to understand storage and memory use before choosing what to change.
+  challenge_fr: Les utilisateurs ont besoin de comprendre l’utilisation du stockage et de la mémoire avant de décider des mesures à prendre.
+  solution_en: An offline Windows dashboard that reports disk and memory usage, analyses folders in read-only mode and opens built-in Windows maintenance tools.
+  solution_fr: Un tableau de bord Windows hors connexion qui indique l’utilisation des disques et de la mémoire, analyse les dossiers en lecture seule et ouvre les outils de maintenance intégrés.
+  value_en: Helps users identify what consumes resources without automatically deleting files or changing system settings. Available as source for a development build.
+  value_fr: Aide à repérer ce qui consomme des ressources sans suppression automatique de fichiers ni modification des paramètres système. Le code source d’une version de développement est disponible.
+  technologies: ["C#", ".NET", "WPF"]
+  repository: "https://github.com/bakodramane/LaptopCare"

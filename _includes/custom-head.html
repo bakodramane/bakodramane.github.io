@@ -7,8 +7,12 @@
 {% endif %}
 {% if page.is_profile_home or page.is_profile_about %}
 {% if page.lang == 'fr' %}
+  {% assign person_title = 'Statisticien' %}
+  {% assign person_expertise = 'Méthodes d’enquête|Statistique agricole|Science des données|IA responsable' %}
   {% assign person_description = 'Statisticien et data scientist spécialisé dans les méthodes d’enquête, la statistique agricole et officielle et l’IA responsable.' %}
 {% else %}
+  {% assign person_title = 'Statistician' %}
+  {% assign person_expertise = 'Survey methodology|Agricultural statistics|Data science|Responsible AI' %}
   {% assign person_description = 'Statistician and data scientist working on survey methodology, agricultural and official statistics, and responsible AI.' %}
 {% endif %}
 <script type="application/ld+json">
@@ -20,7 +24,14 @@
   "url": {{ '/' | absolute_url | jsonify }},
   "image": {{ '/assets/img/dramane-bako.jpeg' | absolute_url | jsonify }},
   "description": {{ person_description | jsonify }},
-  "sameAs": {{ site.social.links | jsonify }}
+  "jobTitle": {{ person_title | jsonify }},
+  "worksFor": {"@type": "Organization", "name": "Food and Agriculture Organization of the United Nations"},
+  "knowsAbout": {{ person_expertise | split: '|' | jsonify }},
+  "hasCredential": [
+    {"@type": "EducationalOccupationalCredential", "name": "MBA", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Nexford University"}},
+    {"@type": "EducationalOccupationalCredential", "name": "Post Graduate Program in Generative AI for Business Applications", "recognizedBy": {"@type": "CollegeOrUniversity", "name": "The University of Texas at Austin, McCombs School of Business"}}
+  ],
+  "sameAs": {{ site.social.links | push: site.blog_url | jsonify }}
 }
 </script>
 {% endif %}

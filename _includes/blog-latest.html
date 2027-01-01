@@ -1,8 +1,17 @@
 {% assign blog_fr = false %}
 {% if include.lang == 'fr' %}{% assign blog_fr = true %}{% endif %}
 {% capture blog_home %}{{ site.blog_url }}{% if blog_fr %}fr/accueil/{% endif %}{% endcapture %}
+{% assign cached_posts = site.data.blog_feed[include.lang] %}
 <div class="blog-latest" data-feed="{{ site.blog_base | escape }}/feed.xml" data-lang="{{ include.lang | escape }}">
-  <div class="portfolio-grid portfolio-grid--three blog-latest__articles" hidden></div>
+  <div class="portfolio-grid portfolio-grid--three blog-latest__articles"{% if cached_posts == empty %} hidden{% endif %}>
+    {% for post in cached_posts limit:3 %}
+      <article class="portfolio-tile">
+        <p class="tile-kicker"><span>{{ post.lang | upcase | escape }}</span> · <time datetime="{{ post.date | escape }}">{{ post.date | date: "%Y-%m-%d" }}</time></p>
+        <h3><a href="{{ post.url | escape }}">{{ post.title | escape }}</a></h3>
+        {% if post.excerpt != empty %}<p>{{ post.excerpt | escape }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
   <div class="portfolio-actions blog-latest__actions">
     <a class="button button--primary" href="{{ blog_home | escape }}">{% if blog_fr %}Consulter le blog{% else %}Visit the blog{% endif %} <span aria-hidden="true">↗</span></a>
     <a class="button" href="{{ site.blog_base | escape }}/feed.xml">{% if blog_fr %}Flux RSS{% else %}RSS feed{% endif %}</a>
